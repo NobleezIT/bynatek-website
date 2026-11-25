@@ -1,26 +1,41 @@
+
 @import "tailwindcss";
 
+/* Bynatek Design System */
+
+@theme {
+  --color-primary: #1f3864;
+  --color-secondary: #1e7ebb;
+  --color-accent: #4fa1d0;
+  --color-navy: #022359;
+  --color-background: #f8fafc;
+  --color-foreground: #334155;
+  --color-muted: #64748b;
+  --color-border: #e2e8f0;
+
+  --font-sans: Arial, Helvetica, sans-serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background-color: #f8fafc;
+  color: #334155;
   font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background-color: #1f3864;
+  color: #ffffff;
 }

@@ -2,9 +2,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
-
 export const metadata: Metadata = {
   title: {
     default: "Bynatek Digital Limited",
@@ -21,14 +18,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="flex min-h-screen flex-col antialiased">
-        <Navbar />
-
-        <div className="flex-1">
-          {children}
-        </div>
-
-        <Footer />
+      <body className="antialiased">
+        {children}
       </body>
     </html>
   );
