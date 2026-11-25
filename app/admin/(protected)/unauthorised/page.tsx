@@ -4,7 +4,7 @@ import { ShieldAlert, ArrowLeft } from "lucide-react";
 
 export default function UnauthorisedPage() {
   return (
-    <main className="flex min-h-screen items-center justify-center p-6">
+    <main className="flex min-h-[60vh] items-center justify-center p-6">
 
       <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-sm">
 

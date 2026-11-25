@@ -39,3 +39,28 @@ button {
   background-color: #1f3864;
   color: #ffffff;
 }
+
+
+/* Administrator sidebar scrollbar */
+
+.admin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #647d9e transparent;
+}
+
+.admin-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.admin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.admin-scrollbar::-webkit-scrollbar-thumb {
+  background: #647d9e;
+  border-radius: 10px;
+}
+
+.admin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #8da4c0;
+}
