@@ -17,6 +17,7 @@ type AdminHeaderProps = {
   email: string;
   roles: StaffRole[];
   onMenuClick: () => void;
+  mobileMenuOpen: boolean;
 };
 
 export default function AdminHeader({
@@ -24,6 +25,7 @@ export default function AdminHeader({
   email,
   roles,
   onMenuClick,
+  mobileMenuOpen,
 }: AdminHeaderProps) {
   const initials = fullName
     .trim()
@@ -44,13 +46,17 @@ export default function AdminHeader({
       {/* Left section */}
       <div className="flex min-w-0 items-center gap-3">
 
+        
         <button
           type="button"
           onClick={onMenuClick}
           aria-label="Open navigation"
-          className="rounded-lg p-2 text-slate-600 transition hover:bg-slate-100 lg:hidden"
+          aria-expanded={mobileMenuOpen}
+          aria-controls="admin-mobile-navigation"
+          aria-haspopup="dialog"
+          className="rounded-lg p-2 text-slate-600 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary lg:hidden"
         >
-          <Menu className="h-6 w-6" />
+          <Menu className="h-6 w-6" aria-hidden="true" />
         </button>
 
         <div className="min-w-0">

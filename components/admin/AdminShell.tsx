@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import type { AuthenticatedStaff } from "@/lib/auth/types";
 
@@ -20,27 +20,65 @@ export default function AdminShell({
   const [mobileMenuOpen, setMobileMenuOpen] =
     useState(false);
 
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  function openMobileMenu() {
+    const dialog = dialogRef.current;
+
+    if (dialog && !dialog.open) {
+      dialog.showModal();
+      setMobileMenuOpen(true);
+    }
+  }
+
+  function closeMobileMenu() {
+    const dialog = dialogRef.current;
+
+    if (dialog?.open) {
+      dialog.close();
+    }
+
+    setMobileMenuOpen(false);
+  }
+
   useEffect(() => {
     if (!mobileMenuOpen) return;
 
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
+    const previousOverflow =
+      document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow =
+        previousOverflow;
+    };
+  }, [mobileMenuOpen]);
+
+  useEffect(() => {
+    const desktopMedia = window.matchMedia(
+      "(min-width: 1024px)"
+    );
+
+    function handleResize(event: MediaQueryListEvent) {
+      if (event.matches) {
+        dialogRef.current?.close();
         setMobileMenuOpen(false);
       }
     }
 
-    window.addEventListener(
-      "keydown",
-      handleKeyDown
+    desktopMedia.addEventListener(
+      "change",
+      handleResize
     );
 
     return () => {
-      window.removeEventListener(
-        "keydown",
-        handleKeyDown
+      desktopMedia.removeEventListener(
+        "change",
+        handleResize
       );
     };
-  }, [mobileMenuOpen]);
+  }, []);
 
   return (
     <div className="min-h-screen bg-slate-100">
@@ -53,29 +91,30 @@ export default function AdminShell({
       </div>
 
       {/* Mobile navigation */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
+      <dialog
+        ref={dialogRef}
+        id="admin-mobile-navigation"
+        aria-label="Administrator navigation menu"
+        aria-modal="true"
+        onClose={() => setMobileMenuOpen(false)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) {
+            closeMobileMenu();
+          }
+        }}
+        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none border-0 bg-transparent p-0 backdrop:bg-slate-950/50"
+      >
 
-          <button
-            type="button"
-            aria-label="Close navigation overlay"
-            onClick={() => setMobileMenuOpen(false)}
-            className="absolute inset-0 bg-slate-950/50"
+        <div className="h-full w-72 max-w-[85vw] shadow-2xl">
+
+          <AdminSidebar
+            roles={staff.roles}
+            onClose={closeMobileMenu}
           />
 
-          <div className="absolute inset-y-0 left-0 w-72 max-w-[85vw] shadow-2xl">
-
-            <AdminSidebar
-              roles={staff.roles}
-              onClose={() =>
-                setMobileMenuOpen(false)
-              }
-            />
-
-          </div>
-
         </div>
-      )}
+
+      </dialog>
 
       {/* Main workspace */}
       <div className="min-w-0 lg:pl-72">
@@ -84,9 +123,8 @@ export default function AdminShell({
           fullName={staff.fullName}
           email={staff.email}
           roles={staff.roles}
-          onMenuClick={() =>
-            setMobileMenuOpen(true)
-          }
+          onMenuClick={openMobileMenu}
+          mobileMenuOpen={mobileMenuOpen}
         />
 
         <div className="p-4 sm:p-6 lg:p-8">

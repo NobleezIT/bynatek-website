@@ -101,9 +101,10 @@ export default function AdminSidebar({
             type="button"
             onClick={onClose}
             aria-label="Close navigation"
-            className="rounded-lg p-2 text-slate-200 hover:bg-white/10 lg:hidden"
+            autoFocus
+            className="rounded-lg p-2 text-slate-200 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:hidden"
           >
-            <X className="h-5 w-5" />
+            <X className="h-5 w-5" auto-hidden="true" />
           </button>
         )}
 
