@@ -1,4 +1,3 @@
-
 import type {
   StaffRole,
   StaffPermission,
@@ -47,8 +46,8 @@ export const ADMIN_NAVIGATION: AdminNavigationGroup[] = [
         label: "Customers",
         href: "/admin/customers",
         icon: "customers",
-        permission: "staff.manage",
-        enabled: false,
+        permission: "customers.view",
+        enabled: true,
       },
       {
         label: "Academy",

@@ -1,4 +1,3 @@
-
 export const STAFF_ROLES = [
   "super_admin",
   "academy_manager",
@@ -20,7 +19,17 @@ export type StaffPermission =
   | "content.manage"
   | "finance.manage"
   | "audit.view"
-  | "settings.manage";
+  | "settings.manage"
+  | "customers.view"
+  | "customers.create"
+  | "customers.update"
+  | "customers.archive"
+  | "customers.merge"
+  | "customers.departments.manage"
+  | "enquiries.view"
+  | "enquiries.create"
+  | "enquiries.manage"
+  | "enquiries.assign";
 
 export type AuthenticatedStaff = {
   id: string;

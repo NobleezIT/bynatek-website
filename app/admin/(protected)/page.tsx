@@ -1,4 +1,3 @@
-
 import {
   Users,
   GraduationCap,
@@ -15,6 +14,8 @@ import {
 } from "lucide-react";
 
 import Link from "next/link";
+import { countCustomers } from "@/lib/customers/server";
+import { CustomerOperationError } from "@/lib/customers/rpc";
 
 import { requirePermission } from "@/lib/auth/server";
 
@@ -60,6 +61,12 @@ export default async function AdminDashboard() {
         metric.permission
       )
   );
+
+  let customerCount: number | string = "Unavailable";
+  if (hasPermission(staff.roles, "customers.view")) {
+    try { customerCount = await countCustomers(); }
+    catch (error) { if (!(error instanceof CustomerOperationError)) throw error; }
+  }
 
   const modules = getAdminNavigation(staff.roles)
     .flatMap((group) => group.items)
@@ -133,7 +140,7 @@ export default async function AdminDashboard() {
             <DashboardCard
               key={metric.icon}
               title={metric.title}
-              value="—"
+              value={metric.icon === "customers" ? customerCount : "—"}
               description={metric.description}
               icon={METRIC_ICONS[metric.icon]}
             />

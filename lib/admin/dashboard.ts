@@ -1,4 +1,3 @@
-
 import type { StaffPermission } from "@/lib/auth/types";
 
 export type DashboardMetric = {
@@ -19,9 +18,9 @@ export type DashboardMetric = {
 export const DASHBOARD_METRICS: DashboardMetric[] = [
   {
     title: "Total Customers",
-    description: "Customer management pending",
+    description: "Non-archived customers within your access scope",
     icon: "customers",
-    permission: "staff.manage",
+    permission: "customers.view",
   },
   {
     title: "Active Courses",

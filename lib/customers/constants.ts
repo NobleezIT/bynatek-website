@@ -1,0 +1,9 @@
+export const CUSTOMER_TYPES = ["individual", "organisation"] as const;
+export const CUSTOMER_STATUSES = ["prospect", "active", "inactive", "archived"] as const;
+export const CUSTOMER_SOURCES = ["contact_form", "academy", "professional_services", "it_solutions", "find_an_expert", "whatsapp", "phone", "email", "walk_in", "referral", "manual", "other"] as const;
+export const REGISTRATION_DEPARTMENTS = ["academy", "professional_services", "it_solutions", "find_an_expert"] as const;
+export const CUSTOMER_DEPARTMENTS = [...REGISTRATION_DEPARTMENTS, "finance"] as const;
+export const REGISTRATION_STATUSES = ["pending", "under_review", "approved", "rejected", "cancelled"] as const;
+export const DUPLICATE_REVIEW_REASONS = ["verified_distinct_individual", "verified_distinct_organisation", "verified_shared_contact", "verified_name_collision"] as const;
+export const ARCHIVE_REASONS = ["no_longer_required", "customer_requested", "administrative_correction", "retention_review", "other"] as const;
+export const MERGE_REASONS = ["verified_same_individual", "verified_same_organisation", "verified_duplicate_registration", "verified_administrative_duplicate"] as const;

@@ -1,4 +1,3 @@
-
 import type {
   StaffRole,
   StaffPermission,
@@ -28,22 +27,47 @@ export const ROLE_PERMISSIONS: Record<
     "finance.manage",
     "audit.view",
     "settings.manage",
+    "customers.view",
+    "customers.create",
+    "customers.update",
+    "customers.archive",
+    "customers.merge",
+    "customers.departments.manage",
+    "enquiries.view",
+    "enquiries.create",
+    "enquiries.manage",
+    "enquiries.assign",
   ],
 
   academy_manager: [
     "dashboard.access",
     "academy.manage",
+    "customers.view",
+    "customers.create",
+    "enquiries.view",
+    "enquiries.create",
+    "enquiries.manage",
   ],
 
   services_manager: [
     "dashboard.access",
     "services.manage",
     "it_solutions.manage",
+    "customers.view",
+    "customers.create",
+    "enquiries.view",
+    "enquiries.create",
+    "enquiries.manage",
   ],
 
   expert_coordinator: [
     "dashboard.access",
     "experts.manage",
+    "customers.view",
+    "customers.create",
+    "enquiries.view",
+    "enquiries.create",
+    "enquiries.manage",
   ],
 
   content_manager: [
@@ -54,6 +78,10 @@ export const ROLE_PERMISSIONS: Record<
   finance_officer: [
     "dashboard.access",
     "finance.manage",
+    "customers.view",
+    "enquiries.view",
+    "enquiries.create",
+    "enquiries.manage",
   ],
 };
 

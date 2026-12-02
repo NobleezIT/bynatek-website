@@ -1,0 +1,12 @@
+import type * as C from "./constants";
+import type { CustomerDepartment, PageInput } from "../customers/types";
+export type EnquiryCategory = typeof C.ENQUIRY_CATEGORIES[number];
+export type EnquiryStatus = typeof C.ENQUIRY_STATUSES[number];
+export type EnquirySource = typeof C.ENQUIRY_SOURCES[number];
+export type ManualEnquirySource = typeof C.MANUAL_ENQUIRY_SOURCES[number];
+export type EnquiryInput = { full_name: string; email: string | null; phone: string | null; category: EnquiryCategory; subject: string; message: string };
+export type ManualEnquiryInput = EnquiryInput & { source: ManualEnquirySource };
+export type PublicEnquiryInput = EnquiryInput & { submission_id: string; privacy_acknowledged: true };
+export type Enquiry = Omit<EnquiryInput, "message"> & { id: string; enquiry_reference: string; source: EnquirySource; department: CustomerDepartment | null; status: EnquiryStatus; assigned_to: string | null; assigned_at: string | null; created_at: string; updated_at: string; resolved_at: string | null; closed_at: string | null; customer_id?: string; created_by?: string | null; updated_by?: string | null; assigned_by?: string | null; resolved_by?: string | null; closed_by?: string | null; privacy_acknowledged_at?: string | null; privacy_notice_version?: string | null };
+export type EnquiryDetails = Enquiry & { message: string; resolution_summary: string | null };
+export type EnquiryFilters = PageInput & { search: string | null; status: EnquiryStatus | null; department: CustomerDepartment | null };

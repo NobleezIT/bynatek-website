@@ -1,0 +1,10 @@
+import Link from "next/link";
+import { requirePermission } from "@/lib/auth/server";
+import * as S from "@/lib/enquiries/server";
+import { ENQUIRY_CATEGORIES, ENQUIRY_STATUSES, MANUAL_ENQUIRY_SOURCES } from "@/lib/enquiries/constants";
+import { CUSTOMER_DEPARTMENTS } from "@/lib/customers/constants";
+const base="/admin/customers/enquiries";
+const control="w-full rounded-lg border border-slate-300 bg-white px-3 py-2";
+const label=(s:string)=>s.replace(/_/g," ").replace(/^./,c=>c.toUpperCase());
+import EnquiryForm from "@/components/admin/EnquiryForm";
+export default async function Page(){const staff=await requirePermission("enquiries.create");const categories=ENQUIRY_CATEGORIES.filter(c=>staff.roles.includes("super_admin")||(c==="academy"&&staff.roles.includes("academy_manager"))||(["professional_services","cac_registration","it_solutions"].includes(c)&&staff.roles.includes("services_manager"))||(c==="find_an_expert"&&staff.roles.includes("expert_coordinator"))||(c==="finance"&&staff.roles.includes("finance_officer")));return <main className="space-y-5"><Link href={base} className="text-secondary underline">Back to enquiries</Link><h1 className="text-3xl font-bold text-primary">Add enquiry</h1><EnquiryForm operation="create" label="Save enquiry"><div className="grid gap-4 sm:grid-cols-2">{[["full_name","Full name",150],["email","Email",254],["phone","Phone",64],["subject","Subject",150]].map(([name,title,max])=><label key={name}>{title}<input name={String(name)} maxLength={Number(max)} required={name==="full_name"||name==="subject"} className={control}/></label>)}<label>Category<select name="category" className={control}>{categories.map(c=><option key={c} value={c}>{label(c)}</option>)}</select></label><label>Source<select name="source" className={control}>{MANUAL_ENQUIRY_SOURCES.map(s=><option key={s} value={s}>{label(s)}</option>)}</select></label></div><label>Message<textarea name="message" required maxLength={3000} rows={5} className={control}/></label><p className="text-sm text-slate-500">Provide at least one contact method.</p></EnquiryForm></main>}

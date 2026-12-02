@@ -1,6 +1,6 @@
-
 import type { Metadata } from "next";
 import Link from "next/link";
+import ContactForm from "@/components/contact/ContactForm";
 import PageHeader from "@/components/ui/PageHeader";
 import { company, contactLinks } from "@/lib/company";
 
@@ -14,7 +14,6 @@ import {
   BriefcaseBusiness,
   Laptop,
   UsersRound,
-  ClipboardList,
 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -212,46 +211,7 @@ export default function ContactPage() {
             </p>
           </div>
 
-          {/* Future enquiry form */}
-          <div className="rounded-2xl border border-border bg-white p-8 shadow-sm">
-
-            <ClipboardList
-              size={36}
-              className="mb-5 text-secondary"
-            />
-
-            <h2 className="text-2xl font-bold text-primary">
-              Send Us a Message
-            </h2>
-
-            <p className="mt-4 leading-relaxed text-muted">
-              Our online enquiry form is currently being
-              prepared. In the meantime, you can contact
-              us directly through email or WhatsApp.
-            </p>
-
-            <div className="mt-8 space-y-4">
-
-              <a
-                href={contactLinks.email}
-                className="flex items-center justify-center gap-3 rounded-lg bg-primary px-6 py-4 font-semibold text-white hover:bg-navy"
-              >
-                <Mail size={20} />
-                Send an Email
-              </a>
-
-              <a
-                href={contactLinks.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-3 rounded-lg border border-green-600 px-6 py-4 font-semibold text-green-700 hover:bg-green-50"
-              >
-                <MessageCircle size={20} />
-                Chat on WhatsApp
-              </a>
-
-            </div>
-          </div>
+          <ContactForm />
 
         </div>
       </section>
