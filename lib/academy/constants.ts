@@ -1,0 +1,9 @@
+export const DIFFICULTY_LEVELS = ["beginner", "intermediate", "advanced", "all_levels"] as const;
+export const COURSE_STATUSES = ["draft", "published", "archived"] as const;
+export const COHORT_STATUSES = ["draft", "scheduled", "registration_open", "registration_closed", "in_progress", "completed", "cancelled"] as const;
+export const DELIVERY_MODES = ["online", "physical", "hybrid"] as const;
+export const AUDIENCE_TYPES = ["public", "private"] as const;
+export const PARTICIPANT_TYPES = ["individual", "guardian_assisted", "corporate"] as const;
+export const AGE_GROUPS = ["under_13", "13_to_17", "adult"] as const;
+export const STAFF_REGISTRATION_SOURCES = ["manual", "walk_in", "phone", "whatsapp", "email", "referral", "other"] as const;
+export const REGISTRATION_TRANSITIONS = ["under_review", "approved", "rejected", "cancelled"] as const;

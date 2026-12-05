@@ -17,6 +17,22 @@ export const ROLE_PERMISSIONS: Record<
   StaffPermission[]
 > = {
   super_admin: [
+    "academy.courses.view",
+    "academy.cohorts.view",
+    "academy.enrollments.view",
+    "academy.payments.view",
+    "academy.payments.record",
+    "academy.courses.manage",
+    "academy.courses.publish",
+    "academy.cohorts.manage",
+    "academy.registrations.view",
+    "academy.registrations.create",
+    "academy.registrations.review",
+    "academy.enrollments.manage",
+    "academy.payments.verify",
+    "academy.courses.archive",
+    "academy.fees.manage",
+
     "dashboard.access",
     "staff.manage",
     "academy.manage",
@@ -40,6 +56,19 @@ export const ROLE_PERMISSIONS: Record<
   ],
 
   academy_manager: [
+    "academy.courses.view",
+    "academy.cohorts.view",
+    "academy.enrollments.view",
+    "academy.payments.view",
+    "academy.payments.record",
+    "academy.courses.manage",
+    "academy.courses.publish",
+    "academy.cohorts.manage",
+    "academy.registrations.view",
+    "academy.registrations.create",
+    "academy.registrations.review",
+    "academy.enrollments.manage",
+
     "dashboard.access",
     "academy.manage",
     "customers.view",
@@ -76,6 +105,13 @@ export const ROLE_PERMISSIONS: Record<
   ],
 
   finance_officer: [
+    "academy.courses.view",
+    "academy.cohorts.view",
+    "academy.enrollments.view",
+    "academy.payments.view",
+    "academy.payments.record",
+    "academy.payments.verify",
+
     "dashboard.access",
     "finance.manage",
     "customers.view",
