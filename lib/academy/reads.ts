@@ -57,6 +57,7 @@ export interface AcademyCohortsRow {
   schedule: string | null;
   venue: string | null;
   capacity: number;
+  reservation_duration_hours: number;
   fee: string;
   currency: string;
   instalments_allowed: boolean;
@@ -119,6 +120,10 @@ export async function listAcademyRegistrations(options: AcademyReadOptions = {})
   return callRpc<AcademyRegistrationsRow[]>("academy.registrations.view", "list_academy_registrations", args(options));
 }
 export interface AcademyEnrollmentsRow {
+  registration_id: string;
+  reserved_at: string | null;
+  reservation_expires_at: string | null;
+  reservation_released_at: string | null;
   id: string;
   enrollment_reference: string;
   cohort_id: string;

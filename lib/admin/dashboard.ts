@@ -24,9 +24,9 @@ export const DASHBOARD_METRICS: DashboardMetric[] = [
   },
   {
     title: "Active Courses",
-    description: "Academy module pending",
+    description: "Course totals not yet connected",
     icon: "academy",
-    permission: "academy.manage",
+    permission: "academy.courses.view",
   },
   {
     title: "Service Requests",

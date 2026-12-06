@@ -53,8 +53,8 @@ export const ADMIN_NAVIGATION: AdminNavigationGroup[] = [
         label: "Academy",
         href: "/admin/academy",
         icon: "academy",
-        permission: "academy.manage",
-        enabled: false,
+        permission: "academy.courses.view",
+        enabled: true,
       },
       {
         label: "Professional Services",

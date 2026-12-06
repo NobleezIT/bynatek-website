@@ -17,7 +17,7 @@ BEGIN
  PERFORM public.assign_customer_department(c,'academy');
  cat:=public.create_academy_category('Test '||m,'test-'||m,NULL,0);
  course:=public.create_academy_course(cat,'Synthetic course','test-'||m,'Test','Test',ARRAY[]::text[],'[]'::jsonb,NULL,'beginner',10,0);
- co:=public.create_academy_cohort(course,'TEST-'||upper(m),'Synthetic cohort','online','private',current_date+10,current_date+20,now()-interval '1 day',now()+interval '5 days',NULL,NULL,10,100,false,0,NULL,24);
+ co:=public.create_academy_cohort(course,'TEST-'||upper(m),'Synthetic cohort','online','private',current_date+10,current_date+20,now()-interval '1 day',now()+interval '5 days',NULL,NULL,10,100,false,100,NULL,24);
  SELECT updated_at INTO ts FROM public.course_cohorts WHERE id=co;
  PERFORM public.set_academy_cohort_status(co,ts,'scheduled',NULL);
  p:=public.create_academy_participant(c,c,'individual',NULL,'adult',NULL);
