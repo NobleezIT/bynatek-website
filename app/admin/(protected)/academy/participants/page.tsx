@@ -1,3 +1,4 @@
+import { RecordText, Status, readable } from "@/components/admin/academy/RecordPresentation";
 import Link from "next/link";
 import { hasPermission } from "@/lib/auth/permissions";
 import { PeopleEditor } from "@/components/admin/academy/PeopleEditor";
@@ -13,10 +14,7 @@ export default async function Page({searchParams}: {searchParams: DirectoryParam
   if(manage&&typeof params.edit==="string")return <PeopleEditor kind="participants" id={params.edit}/>;
   if(create&&params.create==="1")return <PeopleEditor kind="participants"/>;
   return <RecordDirectory toolbar={create&&<Link className="inline-block rounded-lg bg-primary px-4 py-2 text-white" href="?create=1">Create participant</Link>} title="Participants" slug="participants" searchParams={searchParams} load={listAcademyParticipants} columns={[
-    { label: "Reference", render: row => row.participant_reference },
-    { label: "Type", render: row => row.participant_type },
-    { label: "Age group", render: row => row.age_group },
-    { label: "Status", render: row => row.is_active ? "Active" : "Inactive" },
-    ...(manage?[{label:"Manage",render:(row:{id:string})=><Link className="text-secondary underline" href={`?edit=${row.id}`}>Manage</Link>}]:[]),
+{label:"Participant",width:"45%",render:row=><RecordText primary={row.learner_name??"Name unavailable"} secondary={row.customer_name!==row.learner_name?(row.customer_name??"Restricted"):undefined} reference={row.participant_reference}/>},{label:"Type / age",width:"28%",render:row=><RecordText primary={readable(row.participant_type)} secondary={readable(row.age_group)}/>},{label:"Status",width:"17%",render:row=><Status value={row.is_active?"active":"inactive"}/>},
+...(manage?[{label:"Manage",width:"10%",render:(row:{id:string})=><Link className="text-secondary underline" href={`?edit=${row.id}`}>Manage</Link>}]:[]),
   ]} />;
 }

@@ -22,6 +22,8 @@ export async function listAcademyCategories(options: AcademyReadOptions = {}): P
   return callRpc<AcademyCategoriesRow[]>("academy.courses.view", "list_academy_categories", args(options));
 }
 export interface AcademyCoursesRow {
+  category_name: string | null;
+
   id: string;
   category_id: string;
   title: string;
@@ -44,6 +46,8 @@ export async function listAcademyCourses(options: AcademyReadOptions = {}): Prom
   return callRpc<AcademyCoursesRow[]>("academy.courses.view", "list_academy_courses", args(options));
 }
 export interface AcademyCohortsRow {
+  course_title: string | null;
+
   id: string;
   course_id: string;
   cohort_reference: string;
@@ -71,6 +75,10 @@ export async function listAcademyCohorts(options: AcademyReadOptions = {}): Prom
   return callRpc<AcademyCohortsRow[]>("academy.cohorts.view", "list_academy_cohorts", args(options));
 }
 export interface AcademyParticipantsRow {
+  customer_name: string | null;
+  customer_reference: string | null;
+  learner_name: string | null;
+
   id: string;
   participant_reference: string;
   customer_id: string;
@@ -87,6 +95,12 @@ export async function listAcademyParticipants(options: AcademyReadOptions = {}):
   return callRpc<AcademyParticipantsRow[]>("academy.manage", "list_academy_participants", args(options));
 }
 export interface AcademyRegistrationsRow {
+  cohort_name: string | null;
+  course_title: string | null;
+  customer_name: string | null;
+  customer_reference: string | null;
+  linked_participant_reference: string | null;
+
   id: string;
   registration_reference: string;
   group_registration_id: string | null;
@@ -120,6 +134,12 @@ export async function listAcademyRegistrations(options: AcademyReadOptions = {})
   return callRpc<AcademyRegistrationsRow[]>("academy.registrations.view", "list_academy_registrations", args(options));
 }
 export interface AcademyEnrollmentsRow {
+  cohort_name: string | null;
+  course_title: string | null;
+  customer_name: string | null;
+  customer_reference: string | null;
+  learner_name: string | null;
+
   registration_id: string;
   reserved_at: string | null;
   reservation_expires_at: string | null;
@@ -143,6 +163,10 @@ export async function listAcademyEnrollments(options: AcademyReadOptions = {}): 
   return callRpc<AcademyEnrollmentsRow[]>("academy.enrollments.view", "list_academy_enrollments", args(options));
 }
 export interface AcademyPaymentsRow {
+  customer_name: string | null;
+  customer_reference: string | null;
+  original_payment_reference: string | null;
+
   id: string;
   payment_reference: string;
   customer_id: string;
@@ -162,6 +186,15 @@ export async function listAcademyPayments(options: AcademyReadOptions = {}): Pro
   return callRpc<AcademyPaymentsRow[]>("academy.payments.view", "list_academy_payments", args(options));
 }
 export interface AcademyAllocationsRow {
+  payment_reference: string | null;
+  transaction_reference: string | null;
+  enrollment_reference: string | null;
+  cohort_name: string | null;
+  course_title: string | null;
+  customer_name: string | null;
+  learner_name: string | null;
+  currency: string | null;
+
   id: string;
   payment_id: string;
   enrollment_id: string;

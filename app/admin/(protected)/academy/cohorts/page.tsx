@@ -1,3 +1,4 @@
+import { RecordText, Status, readable } from "@/components/admin/academy/RecordPresentation";
 import Link from "next/link";
 import { hasPermission } from "@/lib/auth/permissions";
 import { CatalogueEditor } from "@/components/admin/academy/CatalogueEditor";
@@ -11,11 +12,7 @@ export default async function Page({searchParams}: {searchParams: DirectoryParam
   const params = await searchParams;
   if (manage && (params.create === "1" || typeof params.edit === "string")) return <CatalogueEditor kind="cohorts" id={typeof params.edit === "string" ? params.edit : undefined} roles={staff.roles} />;
   return <RecordDirectory toolbar={manage && <Link className="inline-block rounded-lg bg-primary px-4 py-2 text-white" href="?create=1">Create cohort</Link>} title="Cohorts" slug="cohorts" searchParams={searchParams} load={listAcademyCohorts} columns={[
-    { label: "Reference", render: row => row.cohort_reference },
-    { label: "Name", render: row => row.name },
-    { label: "Delivery", render: row => row.delivery_mode },
-    { label: "Capacity", render: row => row.capacity },
-    { label: "Status", render: row => row.status },
-    ...(manage ? [{label: "Manage", render: (row: {id:string}) => <Link className="text-secondary underline" href={`?edit=${row.id}`}>Manage</Link>}] : []),
+{label:"Cohort",width:"48%",render:row=><RecordText primary={row.name} secondary={row.course_title} reference={row.cohort_reference}/>},{label:"Delivery",width:"14%",render:row=>readable(row.delivery_mode)},{label:"Capacity",width:"12%",render:row=>row.capacity},{label:"Status",width:"16%",render:row=><Status value={row.status}/>},
+...(manage ? [{label: "Manage", width:"10%", render: (row: {id:string}) => <Link className="text-secondary underline" href={`?edit=${row.id}`}>Manage</Link>}] : []),
   ]} />;
 }

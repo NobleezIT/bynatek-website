@@ -1,3 +1,6 @@
+import { RecordText, Status, readable } from "@/components/admin/academy/RecordPresentation";
+import { academyMoney } from "@/lib/academy/display";
+import { formatAdminValue } from "@/lib/admin/date-time";
 import Link from "next/link";
 import { hasPermission } from "@/lib/auth/permissions";
 import { PaymentEditor } from "@/components/admin/academy/PaymentEditor";
@@ -12,11 +15,6 @@ export default async function Page({searchParams}: {searchParams: DirectoryParam
   if(typeof params.edit==="string")return <PaymentEditor id={params.edit}/>;
   if(record&&params.create==="1")return <PaymentEditor/>;
   return <RecordDirectory toolbar={record&&<Link className="inline-block rounded-lg bg-primary px-4 py-2 text-white" href="?create=1">Record payment</Link>} title="Payments" slug="payments" searchParams={searchParams} load={listAcademyPayments} columns={[
-    { label: "Reference", render: row => row.payment_reference },
-    { label: "Type", render: row => row.transaction_type },
-    { label: "Amount", render: row => row.amount },
-    { label: "Currency", render: row => row.currency },
-    { label: "Verification", render: row => row.verification_status },
-    { label: "Details", render: row => <Link className="text-secondary underline" href={`?edit=${row.id}`}>View / manage</Link> },
-  ]} />;
+{label:"Customer / payment",width:"36%",render:row=><RecordText primary={row.customer_name??"Restricted"} secondary={row.transaction_reference} reference={row.payment_reference}/>},{label:"Date / type",width:"20%",render:row=><RecordText primary={formatAdminValue("payment_date",row.payment_date)} secondary={readable(row.transaction_type)}/>},{label:"Amount",width:"17%",numeric:true,render:row=>academyMoney(row.amount,row.currency)},{label:"Verification",width:"17%",render:row=><Status value={row.verification_status}/>},{label:"Details",width:"10%",render:row=><Link className="text-secondary underline" href={`?edit=${row.id}`}>View</Link>},
+]} />;
 }

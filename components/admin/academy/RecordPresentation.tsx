@@ -1,0 +1,6 @@
+import type { ReactNode } from "react";
+export function readable(value: string | null | undefined) { if (!value) return "—"; if(value==="13_to_17")return "13–17 years"; if(value==="under_13")return "Under 13 years"; if(value==="guardian_assisted")return "Guardian-assisted"; const text=value.replaceAll("_"," "); return text.charAt(0).toUpperCase()+text.slice(1); }
+export function compact(value: string | null | undefined) { if(!value)return "—"; return value.length>22?`${value.slice(0,9)}…${value.slice(-6)}`:value; }
+export function Reference({value}:{value?:string|null}) {return <span title={value??undefined} className="text-xs text-slate-500 [overflow-wrap:anywhere]">{compact(value)}</span>}
+export function RecordText({primary,secondary,reference}:{primary:ReactNode;secondary?:ReactNode;reference?:string|null}) {return <div className="min-w-0 space-y-1"><div className="font-medium text-primary">{primary}</div>{secondary&&<div className="text-xs text-slate-600">{secondary}</div>}{reference&&<Reference value={reference}/>}</div>}
+export function Status({value}:{value:string}) {return <span className="inline-block rounded-md bg-slate-100 px-2 py-1 text-xs font-medium text-slate-700">{readable(value)}</span>}

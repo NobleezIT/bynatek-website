@@ -1,6 +1,8 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
+import { getPublicCatalogue, type PublicCohort } from "@/lib/academy/public";
+import PublicCourseCard from "@/components/academy/PublicCourseCard";
 import PageHeader from "@/components/ui/PageHeader";
 
 import {
@@ -69,7 +71,12 @@ const trainingMethods = [
   },
 ];
 
-export default function AcademyPage() {
+export const dynamic = "force-dynamic";
+
+export default async function AcademyPage() {
+  let cohorts: PublicCohort[] = [];
+  let unavailable = false;
+  try { cohorts = await getPublicCatalogue(); } catch { unavailable = true; }
   return (
     <main>
 
@@ -100,7 +107,7 @@ export default function AcademyPage() {
             </p>
           </div>
 
-          {/* Temporary empty state */}
+          {unavailable ? <p role="status" className="rounded-xl border border-border p-6 text-muted">Courses are temporarily unavailable. Please try again later or <Link href="/contact" className="underline">contact us</Link>.</p> : cohorts.length > 0 ? <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{cohorts.map(cohort => <PublicCourseCard key={cohort.cohort_id} cohort={cohort} />)}</div> : (
           <div className="rounded-2xl border border-dashed border-slate-300 bg-background px-6 py-14 text-center">
 
             <BookOpen
@@ -127,6 +134,7 @@ export default function AcademyPage() {
             </Link>
 
           </div>
+          )}
         </div>
       </section>
 
