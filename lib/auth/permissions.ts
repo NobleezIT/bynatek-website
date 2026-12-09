@@ -17,6 +17,18 @@ export const ROLE_PERMISSIONS: Record<
   StaffPermission[]
 > = {
   super_admin: [
+    "services.catalog.manage",
+    "services.requests.view",
+    "services.requests.manage",
+    "services.quotations.manage",
+    "services.delivery.manage",
+    "services.finance.view",
+    "services.payments.record",
+    "services.payments.verify",
+    "services.payments.allocate",
+    "services.payments.reverse",
+    "services.requests.reopen",
+
     "academy.courses.view",
     "academy.cohorts.view",
     "academy.enrollments.view",
@@ -79,6 +91,14 @@ export const ROLE_PERMISSIONS: Record<
   ],
 
   services_manager: [
+    "services.catalog.manage",
+    "services.requests.view",
+    "services.requests.manage",
+    "services.quotations.manage",
+    "services.delivery.manage",
+    "services.finance.view",
+    "services.payments.record",
+
     "dashboard.access",
     "services.manage",
     "it_solutions.manage",
@@ -105,6 +125,11 @@ export const ROLE_PERMISSIONS: Record<
   ],
 
   finance_officer: [
+    "services.finance.view",
+    "services.payments.record",
+    "services.payments.verify",
+    "services.payments.allocate",
+
     "academy.courses.view",
     "academy.cohorts.view",
     "academy.enrollments.view",
