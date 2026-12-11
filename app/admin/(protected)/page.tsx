@@ -73,7 +73,7 @@ export default async function AdminDashboard() {
     .filter((item) => item.href !== "/admin");
 
   return (
-    <main className="mx-auto max-w-[1600px] space-y-8">
+    <main className="mx-auto max-w-[1440px] space-y-6 sm:space-y-8">
 
       {/* Page heading */}
       <section>
@@ -127,6 +127,53 @@ export default async function AdminDashboard() {
 
       </section>
 
+      {/* Module shortcuts */}
+      <section className="brand-card">
+
+        <h2 className="text-lg font-semibold text-primary">
+          Management Modules
+        </h2>
+
+        <p className="mt-1 text-sm text-slate-500">
+          Access the management tools available to your role.
+        </p>
+
+        <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+
+          {modules.map((module) =>
+            module.enabled ? (
+              <Link
+                key={module.href}
+                href={module.href}
+                className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 p-4 transition hover:border-secondary hover:bg-secondary/5"
+              >
+                <span className="text-sm font-medium text-primary">
+                  {module.label}
+                </span>
+
+                <ArrowUpRight className="h-4 w-4 text-secondary" aria-hidden="true" />
+              </Link>
+            ) : (
+              <div
+                key={module.href}
+                aria-disabled="true"
+                className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 p-4"
+              >
+                <span className="text-sm font-medium text-slate-500">
+                  {module.label}
+                </span>
+
+                <span className="shrink-0 rounded-full bg-slate-200 px-2.5 py-1 text-[10px] font-medium text-slate-500">
+                  Coming Soon
+                </span>
+              </div>
+            )
+          )}
+
+        </div>
+
+      </section>
+
       {/* Statistics */}
       <section>
 
@@ -154,7 +201,7 @@ export default async function AdminDashboard() {
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
 
         {/* Recent activity */}
-        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm xl:col-span-2">
+        <section className="brand-card xl:col-span-2">
 
           <h2 className="text-lg font-semibold text-primary">
             Recent Activity
@@ -164,7 +211,7 @@ export default async function AdminDashboard() {
             Operational updates and system activity.
           </p>
 
-          <div className="flex min-h-48 flex-col items-center justify-center text-center">
+          <div className="flex min-h-32 flex-col items-center justify-center text-center">
 
             <div className="rounded-full bg-slate-100 p-4">
               <ClipboardList className="h-8 w-8 text-slate-400" />
@@ -174,7 +221,7 @@ export default async function AdminDashboard() {
               Activity feed not connected
             </p>
 
-            <p className="mt-2 max-w-sm text-sm text-slate-400">
+            <p className="mt-2 max-w-sm text-sm text-slate-600">
               Recent activity will appear here as the
               business modules are implemented.
             </p>
@@ -184,7 +231,7 @@ export default async function AdminDashboard() {
         </section>
 
         {/* Account information */}
-        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <section className="brand-card">
 
           <h2 className="text-lg font-semibold text-primary">
             Your Account
@@ -193,7 +240,7 @@ export default async function AdminDashboard() {
           <div className="mt-5 space-y-5">
 
             <div>
-              <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-600">
                 Full Name
               </p>
 
@@ -203,7 +250,7 @@ export default async function AdminDashboard() {
             </div>
 
             <div>
-              <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-600">
                 Email Address
               </p>
 
@@ -213,7 +260,7 @@ export default async function AdminDashboard() {
             </div>
 
             <div>
-              <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-600">
                 Account Status
               </p>
 
@@ -224,7 +271,7 @@ export default async function AdminDashboard() {
             </div>
 
             <div>
-              <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-600">
                 Assigned Roles
               </p>
 
@@ -247,53 +294,6 @@ export default async function AdminDashboard() {
         </section>
 
       </div>
-
-      {/* Module shortcuts */}
-      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-
-        <h2 className="text-lg font-semibold text-primary">
-          Management Modules
-        </h2>
-
-        <p className="mt-1 text-sm text-slate-500">
-          Access the management tools available to your role.
-        </p>
-
-        <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
-
-          {modules.map((module) =>
-            module.enabled ? (
-              <Link
-                key={module.href}
-                href={module.href}
-                className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 p-4 transition hover:border-secondary hover:bg-secondary/5"
-              >
-                <span className="text-sm font-medium text-primary">
-                  {module.label}
-                </span>
-
-                <ArrowUpRight className="h-4 w-4 text-secondary" />
-              </Link>
-            ) : (
-              <div
-                key={module.href}
-                aria-disabled="true"
-                className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 p-4"
-              >
-                <span className="text-sm font-medium text-slate-500">
-                  {module.label}
-                </span>
-
-                <span className="shrink-0 rounded-full bg-slate-200 px-2.5 py-1 text-[10px] font-medium text-slate-500">
-                  Coming Soon
-                </span>
-              </div>
-            )
-          )}
-
-        </div>
-
-      </section>
 
       <footer className="pb-2 text-center text-xs text-slate-400">
         Bynatek Digital Limited — Administration Portal

@@ -25,7 +25,7 @@ const sections = [
       "Data analytics and research data support.",
       "Business registration assistance and consultancy.",
       "IT support and digital solutions.",
-      "Managed instructor and private tutor matching.",
+      "Enquiries about instructors and private tutors.",
       "Educational resources and informational content.",
     ],
   },
@@ -60,20 +60,10 @@ const sections = [
   },
   {
     id: "expert-matching",
-    title: "Expert Matching",
+    title: "Instructor and Tutor Enquiries",
     paragraphs: [
-      "Bynatek operates a managed matching model through which customer requirements are reviewed and suitable professionals may be proposed.",
-      "Submitting a request does not guarantee that a suitable instructor or tutor will be available.",
-      "Engagements are subject to professional screening, customer approval and agreed service conditions.",
-    ],
-  },
-  {
-    id: "professional-applications",
-    title: "Instructor and Tutor Applications",
-    paragraphs: [
-      "Professional applicants must provide accurate information concerning their qualifications, experience and availability.",
-      "Approval into the professional network does not guarantee employment or a minimum number of assignments.",
-      "Professional fees, commission arrangements, responsibilities and payout conditions will be established through separate engagement agreements.",
+      "You can enquire about an instructor or tutor through WhatsApp. Bynatek will let you know what help is available.",
+      "An enquiry does not confirm an instructor, a booking or a price. Any arrangement is agreed with you before payment.",
     ],
   },
   {

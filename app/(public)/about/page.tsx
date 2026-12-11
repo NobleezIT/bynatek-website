@@ -1,6 +1,6 @@
 
 import type { Metadata } from "next";
-import Image from "next/image";
+import AboutPhotoGallery from "@/components/about/AboutPhotoGallery";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
 
@@ -87,27 +87,13 @@ export default function AboutPage() {
 
             <p className="mt-4 leading-relaxed text-muted">
               Through our Academy, Professional Services,
-              IT Solutions and expert matching services,
+              IT Solutions and enquiries about instructors and tutors,
               we aim to make technology and skilled
               professionals more accessible.
             </p>
           </div>
 
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-border bg-background p-8 text-center">
-
-            <Image
-              src="/images/bynatek-logo.png"
-              alt="Bynatek Digital Limited"
-              width={300}
-              height={300}
-              className="object-contain"
-            />
-
-            <p className="text-lg font-bold text-primary">
-              Technology. Learning. Solutions.
-            </p>
-
-          </div>
+          <AboutPhotoGallery />
         </div>
       </section>
 

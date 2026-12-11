@@ -36,3 +36,10 @@ export async function recordServicePaymentAction(input: unknown): Promise<Servic
 export async function verifyServicePaymentAction(input: unknown): Promise<ServiceActionState> { return execute(S.verifyServicePayment, input); }
 export async function allocateServicePaymentAction(input: unknown): Promise<ServiceActionState> { return execute(S.allocateServicePayment, input); }
 export async function reverseServicePaymentAction(input: unknown): Promise<ServiceActionState> { return execute(S.reverseServicePayment, input); }
+
+export async function prepareAndIssueServiceQuotationAction(input: unknown): Promise<ServiceActionState> {
+  return execute(S.prepareAndIssueServiceQuotation, input);
+}
+export async function confirmAndAllocateServicePaymentAction(input: unknown): Promise<ServiceActionState> {
+  return execute(S.confirmAndAllocateServicePayment, input);
+}

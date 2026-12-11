@@ -30,15 +30,15 @@ export const DASHBOARD_METRICS: DashboardMetric[] = [
   },
   {
     title: "Service Requests",
-    description: "Professional services module pending",
+    description: "Professional Services request totals not yet connected",
     icon: "services",
-    permission: "services.manage",
+    permission: "services.requests.view",
   },
   {
     title: "IT Support Requests",
-    description: "IT solutions module pending",
+    description: "IT Solutions request totals not yet connected",
     icon: "it-solutions",
-    permission: "it_solutions.manage",
+    permission: "services.requests.view",
   },
   {
     title: "Expert Requests",

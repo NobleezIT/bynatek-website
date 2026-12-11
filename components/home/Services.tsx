@@ -1,7 +1,7 @@
 
 import Link from "next/link";
 import {
-  GraduationCap,
+  UsersRound,
   ChartNoAxesCombined,
   Monitor,
   ArrowRight,
@@ -9,20 +9,6 @@ import {
 } from "lucide-react";
 
 const services = [
-  {
-    title: "Bynatek Academy",
-    description:
-      "Develop practical and in-demand technology skills through structured training programmes.",
-    icon: GraduationCap,
-    features: [
-      "Data Analysis and Business Intelligence",
-      "Python and Data Science",
-      "Artificial Intelligence",
-      "Digital Skills Training",
-    ],
-    href: "/academy",
-    button: "Explore Academy",
-  },
   {
     title: "Professional Services",
     description:
@@ -51,26 +37,30 @@ const services = [
     href: "/it-solutions",
     button: "Explore IT Solutions",
   },
+  {
+    title: "Find an Expert",
+    description: "Get in touch about an instructor or tutor for individual or group training.",
+    icon: UsersRound,
+    features: ["Training instructors", "Private tutors", "Individual and group instruction"],
+    href: "/find-an-expert",
+    button: "Find an Expert",
+  },
 ];
 
 export default function Services() {
   return (
     <section
       id="services"
-      className="scroll-mt-40 bg-background py-20"
+      className="scroll-mt-40 bg-white py-12 sm:py-16"
     >
 
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <div className="content-shell">
 
         {/* Section heading */}
-        <div className="mx-auto mb-12 max-w-3xl text-center">
+        <div className="mb-8 max-w-3xl">
 
-          <span className="text-sm font-bold uppercase tracking-widest text-secondary">
-            What We Do
-          </span>
-
-          <h2 className="mt-4 text-3xl font-bold text-primary sm:text-4xl">
-            Practical Solutions for a Digital World
+          <h2 className="section-heading">
+            More ways Bynatek can help
           </h2>
 
           <p className="mt-4 leading-relaxed text-muted">
@@ -90,7 +80,7 @@ export default function Services() {
             return (
               <article
                 key={service.title}
-                className="flex flex-col rounded-2xl border border-border bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+                className="brand-card interactive-card flex flex-col"
               >
 
                 <div className="mb-6 inline-flex w-fit rounded-xl bg-primary/10 p-4">
@@ -125,7 +115,7 @@ export default function Services() {
 
                 <Link
                   href={service.href}
-                  className="inline-flex items-center justify-between rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy"
+                  className="brand-action brand-action-secondary justify-between"
                 >
                   {service.button}
                   <ArrowRight size={17} />

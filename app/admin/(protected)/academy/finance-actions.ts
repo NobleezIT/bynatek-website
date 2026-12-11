@@ -76,6 +76,12 @@ export async function verifyAcademyPaymentAction(_previous: AcademyActionState, 
   return execute("academy.payments.verify", S.verifyAcademyPayment, ["id", "expected_updated_at", "status", "notes"], form);
 }
 
+export async function confirmAndAllocateAcademyPaymentAction(_previous: AcademyActionState, form: FormData): Promise<AcademyActionState> {
+  return execute("academy.payments.verify", S.confirmAndAllocateAcademyPayment, [
+    "submission_id", "id", "expected_updated_at", "registration_id", "amount", "notes",
+  ], form);
+}
+
 export async function allocateAcademyPaymentAction(_previous: AcademyActionState, form: FormData): Promise<AcademyActionState> {
   return execute("academy.payments.verify", S.allocateAcademyPayment, ["submission_id", "payment_id", "enrollment_id", "amount", "notes"], form);
 }

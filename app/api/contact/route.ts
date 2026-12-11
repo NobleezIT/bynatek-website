@@ -1,6 +1,6 @@
 import { createHmac } from "node:crypto";
 import { isIP } from "node:net";
-import { validatePublicEnquiry } from "@/lib/enquiries/validation";
+import { validatePublicAcademyApplication, validatePublicEnquiry } from "@/lib/enquiries/validation";
 import { InputValidationError } from "@/lib/customers/validation";
 import { getEnquiryGateway } from "@/lib/supabase/enquiry-gateway";
 export const runtime = "nodejs";
@@ -27,7 +27,8 @@ export async function POST(req: Request) {
   const chunks: Uint8Array[] = []; let size=0;
   while(true){const {done,value}=await reader.read(); if(done) break; size+=value.length; if(size>16384){await reader.cancel();return reply("Message too large.",413);} chunks.push(value);}
   let raw; try {raw=JSON.parse(Buffer.concat(chunks).toString("utf8"));} catch {return reply("Invalid request.",400);}
-  const data=validatePublicEnquiry(raw);
+  const application = raw?.kind === "academy_application";
+  const data = application ? validatePublicAcademyApplication(raw) : validatePublicEnquiry(raw);
   if(raw.website !== "") return reply("Unable to submit enquiry.",400);
   if(typeof raw.token !== "string" || !raw.token || raw.token.length>2048) return reply("Complete the security check.",400);
   const verification=await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",body:new URLSearchParams({secret,response:raw.token}),signal:AbortSignal.timeout(10000),cache:"no-store"});
@@ -35,7 +36,7 @@ export async function POST(req: Request) {
   const result=await verification.json();
   if(result.success!==true || result.hostname!==new URL(origin).hostname || result.action!=="contact_enquiry") return reply("Security check failed. Please try again.",400);
   const [saved]=await sql`select public.submit_rate_limited_enquiry(${data.submission_id}::uuid,${data.full_name},${data.category},${data.subject},${data.message},${"development-2026-12-01"},${true},${data.email},${data.phone},${data.email?digest("email:"+data.email):null},${data.phone?digest("phone:"+data.phone):null}) as accepted`;
-  return saved?.accepted ? reply("Thank you. Your enquiry has been received.",200) : reply("Too many enquiries. Please try again later.",429);
+  return saved?.accepted ? reply(application ? "Application received. We’ll contact you on WhatsApp to confirm dates. No payment is due now." : "Thank you. Your enquiry has been received.",200) : reply("Too many enquiries. Please try again later.",429);
  } catch(error) {
   if(error instanceof InputValidationError) return reply(error.message,400);
   return reply("Unable to submit your enquiry right now. Please try again.",503);

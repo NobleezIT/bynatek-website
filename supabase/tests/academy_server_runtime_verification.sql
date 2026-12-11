@@ -57,7 +57,7 @@ BEGIN
  PERFORM pg_temp.check_test('Reversal restores outstanding fee',(public.get_academy_enrollment_financial_summary(e)->>'outstanding_balance')::numeric=20);
  PERFORM pg_temp.check_test('Reversal payment balance',(public.get_academy_payment_balance(pay)->>'net_payment')::numeric=80 AND (public.get_academy_payment_balance(pay)->>'available_balance')::numeric=0);
  SELECT updated_at INTO ts FROM public.course_enrollments WHERE id=e;
- PERFORM pg_temp.expect_error('Reversal blocks confirmation',format('SELECT public.transition_academy_enrollment(%L,%L,''confirmed'',NULL)',e,ts),'23514');
+ PERFORM pg_temp.check_test('Reversal retains confirmed seat and restores shortfall',EXISTS(SELECT 1 FROM public.course_enrollments WHERE id=e AND status='confirmed') AND (public.get_academy_enrollment_financial_summary(e)->>'initial_payment_shortfall')::numeric=20);
  rejected:=public.record_academy_payment(gen_random_uuid(),c,20,'cash',NULL,current_date,NULL);
  SELECT updated_at INTO ts FROM public.academy_payments WHERE id=rejected;
  PERFORM public.verify_academy_payment(rejected,ts,'rejected','Synthetic rejection');
@@ -67,8 +67,7 @@ BEGIN
  PERFORM public.verify_academy_payment(pay,ts,'verified','Synthetic verification');
  PERFORM public.allocate_academy_payment(gen_random_uuid(),pay,e,20,NULL);
  SELECT updated_at INTO ts FROM public.course_enrollments WHERE id=e;
- PERFORM public.transition_academy_enrollment(e,ts,'confirmed',NULL);
- PERFORM pg_temp.check_test('Fully paid confirmation',EXISTS(SELECT 1 FROM public.course_enrollments WHERE id=e AND status='confirmed'));
+ PERFORM pg_temp.check_test('Fully paid confirmation after allocation',EXISTS(SELECT 1 FROM public.course_enrollments WHERE id=e AND status='confirmed'));
  PERFORM pg_temp.check_test('Audit attribution',EXISTS(SELECT 1 FROM public.audit_logs WHERE entity_id=e AND actor_id=a AND action='ACADEMY_ENROLLMENT_CONFIRMED'));
  PERFORM pg_temp.check_test('Read categories',public.list_academy_categories(cat)->0->>'id'=cat::text);
  PERFORM pg_temp.check_test('Read courses',public.list_academy_courses(course)->0->>'id'=course::text);

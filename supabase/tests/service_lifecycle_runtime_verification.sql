@@ -56,7 +56,6 @@ BEGIN
  PERFORM pg_temp.actor(m);
  PERFORM public.transition_service_delivery(r,(SELECT updated_at FROM public.service_requests WHERE id=r),'in_progress',NULL);
  PERFORM public.transition_service_delivery(r,(SELECT updated_at FROM public.service_requests WHERE id=r),'completed','Synthetic completion');
- PERFORM public.transition_service_delivery(r,(SELECT updated_at FROM public.service_requests WHERE id=r),'closed',NULL);
  PERFORM pg_temp.check_test('Closed request',EXISTS(SELECT 1 FROM public.service_requests WHERE id=r AND status='closed'));
  PERFORM pg_temp.check_test('Audit attribution',EXISTS(SELECT 1 FROM public.audit_logs WHERE entity_id=p AND actor_id=f AND action='SERVICE_PAYMENT_VERIFICATION'));
 END $$;

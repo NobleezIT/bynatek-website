@@ -12,7 +12,6 @@ import {
 const quickLinks = [
   { name: "Home", href: "/" },
   { name: "About Us", href: "/about" },
-  { name: "Resources", href: "/resources" },
   { name: "Contact Us", href: "/contact" },
 ];
 
@@ -20,18 +19,7 @@ const serviceLinks = [
   { name: "Bynatek Academy", href: "/academy" },
   { name: "Professional Services", href: "/services" },
   { name: "IT Solutions", href: "/it-solutions" },
-  {
-    name: "Find an Instructor",
-    href: "/find-an-expert/instructor",
-  },
-  {
-    name: "Find a Private Tutor",
-    href: "/find-an-expert/private-tutor",
-  },
-  {
-    name: "Become an Instructor",
-    href: "/find-an-expert/become-an-instructor",
-  },
+  { name: "Find an Expert", href: "/find-an-expert" },
 ];
 
 const legalLinks = [
@@ -45,7 +33,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-navy text-white">
-      <div className="mx-auto max-w-7xl px-6 py-14 lg:px-8">
+      <div className="content-shell py-12 sm:py-14">
 
         {/* Main footer content */}
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">

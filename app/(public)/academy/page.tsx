@@ -1,20 +1,24 @@
 
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { getPublicCatalogue, type PublicCohort } from "@/lib/academy/public";
+import { featuredAcademyCourses } from "@/lib/academy/featured-courses";
+import type { preIntakeCourses } from "@/lib/academy/pre-intake";
 import PublicCourseCard from "@/components/academy/PublicCourseCard";
+import { WhatsAppLink } from "@/components/services/WhatsAppLink";
 import PageHeader from "@/components/ui/PageHeader";
 
 import {
   BarChart3,
   Code2,
   BrainCircuit,
+  Database,
   Laptop,
   GraduationCap,
   Monitor,
   Users,
   ArrowRight,
-  BookOpen,
 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -23,31 +27,31 @@ export const metadata: Metadata = {
     "Develop practical technology skills through Bynatek Academy's training programmes in data analytics, programming, artificial intelligence and digital skills.",
 };
 
-const trainingAreas = [
+const whatsappMessage = "Hi Bynatek, I’d like to ask about Academy courses or enrolment.";
+
+type PlannedCourse = {
+  title: string;
+  icon: typeof BarChart3;
+  duration?: string;
+  applicationSlug?: keyof typeof preIntakeCourses;
+  fees?: ReadonlyArray<{ format: string; amount: string }>;
+};
+
+const plannedCourses: PlannedCourse[] = [
+  ...featuredAcademyCourses.map((course) => ({
+    ...course,
+    icon: course.applicationSlug === "data-analysis-excel-python" ? BarChart3 : Code2,
+  })),
   {
-    title: "Data Analytics & Business Intelligence",
-    description:
-      "Develop practical skills in Microsoft Excel, SQL, Power BI and data visualisation.",
-    icon: BarChart3,
-  },
-  {
-    title: "Python & Data Science",
-    description:
-      "Learn programming, data processing, statistical analysis and machine learning.",
-    icon: Code2,
-  },
-  {
-    title: "Artificial Intelligence",
-    description:
-      "Explore artificial intelligence concepts, tools and practical applications.",
-    icon: BrainCircuit,
-  },
-  {
-    title: "Digital Skills",
-    description:
-      "Build essential computer and technology skills for personal and professional development.",
+    title: "Computer Essentials: Microsoft Office and Google Workspace",
     icon: Laptop,
+    duration: "8 weeks",
+    fees: [{ format: "In-person only", amount: "₦60,000" }],
   },
+  { title: "Business Intelligence with Power BI", icon: BarChart3 },
+  { title: "SQL for Data Analysis", icon: Database },
+  { title: "Practical AI and Machine Learning", icon: BrainCircuit },
+  { title: "AI for Business and Research", icon: BrainCircuit },
 ];
 
 const trainingMethods = [
@@ -82,116 +86,89 @@ export default async function AcademyPage() {
 
       <PageHeader
         title="Bynatek Academy"
+        image={{ src: "/images/academy-workshop.webp", alt: "An instructor working with adult learners in a computer classroom" }}
         description="Develop practical, in-demand technology skills through structured learning and hands-on training programmes."
-      />
-
-      {/* Available courses */}
-      <section
-        id="courses"
-        className="scroll-mt-40 bg-white py-20"
       >
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-
-          <div className="mb-10">
-            <span className="text-sm font-bold uppercase tracking-widest text-secondary">
-              Start Learning
-            </span>
-
-            <h2 className="mt-4 text-3xl font-bold text-primary sm:text-4xl">
-              Available Courses
-            </h2>
-
-            <p className="mt-4 text-muted">
-              Explore our currently available training
-              programmes and find the right course for you.
-            </p>
-          </div>
-
-          {unavailable ? <p role="status" className="rounded-xl border border-border p-6 text-muted">Courses are temporarily unavailable. Please try again later or <Link href="/contact" className="underline">contact us</Link>.</p> : cohorts.length > 0 ? <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{cohorts.map(cohort => <PublicCourseCard key={cohort.cohort_id} cohort={cohort} />)}</div> : (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-background px-6 py-14 text-center">
-
-            <BookOpen
-              size={48}
-              className="mx-auto text-secondary"
-            />
-
-            <h3 className="mt-5 text-xl font-bold text-primary">
-              No Courses Currently Listed
-            </h3>
-
-            <p className="mx-auto mt-3 max-w-lg text-muted">
-              New training programmes will be listed here
-              when registration opens. Contact us for
-              information about upcoming courses.
-            </p>
-
-            <Link
-              href="/contact"
-              className="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-white hover:bg-navy"
-            >
-              Make an Enquiry
-              <ArrowRight size={18} />
-            </Link>
-
-          </div>
-          )}
+        <div className="mt-7 flex flex-wrap gap-3">
+          <Link
+            href="#courses"
+            className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 font-semibold text-primary hover:bg-slate-100"
+          >
+            Browse courses
+            <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+          <WhatsAppLink
+            message={whatsappMessage}
+            label="Questions? Message us"
+            className="inline-flex items-center gap-2 rounded-lg border border-white/50 px-6 py-3 font-semibold hover:bg-white/10"
+          />
         </div>
-      </section>
+      </PageHeader>
 
-      {/* Training areas */}
-      <section className="bg-background py-20">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-
-          <div className="mx-auto mb-12 max-w-2xl text-center">
-
-            <span className="text-sm font-bold uppercase tracking-widest text-secondary">
-              What You Can Learn
-            </span>
-
-            <h2 className="mt-4 text-3xl font-bold text-primary sm:text-4xl">
-              Our Training Areas
-            </h2>
-
-            <p className="mt-4 text-muted">
-              Explore the technology disciplines covered
-              by Bynatek Academy.
-            </p>
-
-          </div>
-
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-
-            {trainingAreas.map((area) => {
-              const Icon = area.icon;
-
-              return (
-                <article
-                  key={area.title}
-                  className="rounded-2xl border border-border bg-white p-6 shadow-sm"
-                >
-
-                  <div className="mb-5 inline-flex rounded-xl bg-primary/10 p-4">
-                    <Icon
-                      size={30}
-                      className="text-primary"
-                    />
+      {[
+        {
+          id: "courses",
+          heading: "Open for applications",
+          description: "Apply online before intake dates are set. We’ll confirm the schedule and payment details on WhatsApp.",
+          courses: plannedCourses.filter(course => course.applicationSlug),
+        },
+        {
+          id: "planned-courses",
+          heading: "More Academy courses",
+          description: "These courses will open for applications in a later intake.",
+          courses: plannedCourses.filter(course => !course.applicationSlug),
+        },
+      ].map(({ id, heading, description, courses }) => (
+        <section key={id} id={id} className="scroll-mt-40 bg-background py-16">
+          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <h2 className="text-3xl font-bold text-primary sm:text-4xl">{heading}</h2>
+            <p className="mb-8 mt-4 text-muted">{description}</p>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {courses.map(({ title, icon: Icon, duration, fees, applicationSlug }) => (
+                <article key={title} className="brand-card interactive-card flex flex-col">
+                  <div className="mb-5 w-fit rounded-xl bg-primary/10 p-4">
+                    <Icon size={30} className="text-primary" aria-hidden="true" />
                   </div>
-
-                  <h3 className="text-lg font-bold text-primary">
-                    {area.title}
-                  </h3>
-
-                  <p className="mt-3 text-sm leading-relaxed text-muted">
-                    {area.description}
-                  </p>
-
+                  <h3 className="mb-4 text-lg font-bold text-primary">{title}</h3>
+                  {duration && <p className="mb-3 text-sm text-muted">{duration}</p>}
+                  {fees && (
+                    <dl className="mb-5 space-y-2 text-sm">
+                      {fees.map(({ format, amount }) => (
+                        <div key={format} className="flex justify-between gap-3">
+                          <dt>{format}</dt>
+                          <dd className="font-semibold text-primary">{amount}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
+                  {applicationSlug && (
+                    <Link
+                      href={`/academy/apply/${applicationSlug}`}
+                      aria-label={`View course details for ${title}`}
+                      className="brand-action brand-action-primary mt-auto self-start"
+                    >
+                      View course details
+                    </Link>
+                  )}
                 </article>
-              );
-            })}
-
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ))}
+
+      {(unavailable || cohorts.length > 0) && (
+        <section className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
+          <h2 className="mb-6 text-3xl font-bold text-primary">Scheduled intakes</h2>
+          {unavailable ? (
+            <p role="status" className="text-muted">Scheduled intakes are temporarily unavailable.</p>
+          ) : (
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {cohorts.map(cohort => <PublicCourseCard key={cohort.cohort_id} cohort={cohort} />)}
+            </div>
+          )}
+        </section>
+      )}
 
       {/* Training methods */}
       <section className="bg-white py-20">
@@ -207,6 +184,20 @@ export default async function AcademyPage() {
               and organisational needs.
             </p>
           </div>
+
+          <figure className="mx-auto mb-10 max-w-2xl overflow-hidden rounded-2xl border border-border bg-background">
+            <Image
+              src="/images/academy-classroom.webp"
+              alt="Learners seated at desktop computers in a classroom."
+              width={1440}
+              height={1080}
+              sizes="(max-width: 720px) calc(100vw - 48px), 672px"
+              className="h-auto w-full"
+            />
+            <figcaption className="px-4 py-3 text-sm text-muted">
+              An in-person training session
+            </figcaption>
+          </figure>
 
           <div className="grid gap-6 md:grid-cols-3">
 

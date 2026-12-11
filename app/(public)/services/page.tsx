@@ -1,15 +1,17 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
+import { WhatsAppLink } from "@/components/services/WhatsAppLink";
 import PageHeader from "@/components/ui/PageHeader";
+import { professionalServicesCatalogue } from "@/lib/services/mvp-catalogue";
 
 import {
+  BriefcaseBusiness,
   ChartNoAxesCombined,
   FileChartColumn,
+  GraduationCap,
   Building2,
-  BriefcaseBusiness,
   CheckCircle2,
-  ArrowRight,
   ClipboardList,
   MessagesSquare,
   FileText,
@@ -24,69 +26,20 @@ export const metadata: Metadata = {
     "Access professional data analytics, research data support, CAC registration assistance and business consultancy services through Bynatek Digital Limited.",
 };
 
-const services = [
-  {
-    title: "Data Analytics & Business Intelligence",
-    slug: "data-analytics",
-    icon: ChartNoAxesCombined,
-    description:
-      "Transform raw data into meaningful insights that support informed decisions and business growth.",
-    features: [
-      "Data cleaning and processing",
-      "Exploratory data analysis",
-      "Data visualisation and dashboards",
-      "Business intelligence and reporting",
-      "Excel, Power BI, SQL and Python solutions",
-    ],
-  },
-  {
-    title: "Research Data Support",
-    slug: "research-support",
-    icon: FileChartColumn,
-    description:
-      "Access technical and analytical guidance to support credible, independent research.",
-    features: [
-      "Research methodology guidance",
-      "Statistical data analysis",
-      "Data preparation and validation",
-      "Interpretation of analytical results",
-      "Research charts and visualisations",
-    ],
-  },
-  {
-    title: "CAC & Business Registration",
-    slug: "business-registration",
-    icon: Building2,
-    description:
-      "Receive guidance and administrative assistance with formalising your business in Nigeria.",
-    features: [
-      "Business name registration assistance",
-      "Limited company registration assistance",
-      "Business registration guidance",
-      "Documentation support",
-      "Business formalisation consultancy",
-    ],
-  },
-  {
-    title: "Business & Digital Consultancy",
-    slug: "business-consultancy",
-    icon: BriefcaseBusiness,
-    description:
-      "Improve business operations through practical technology and digital strategies.",
-    features: [
-      "Business process improvement",
-      "Digital transformation guidance",
-      "Technology adoption",
-      "Digital workflow optimisation",
-      "Business and technology consultancy",
-    ],
-  },
-];
+const icons = {
+  "data-analytics": ChartNoAxesCombined,
+  "research-support": FileChartColumn,
+  "student-project-thesis-support": GraduationCap,
+  "business-registration": Building2,
+  "business-consultancy": BriefcaseBusiness,
+} as const;
+
+const whatsappMessage = "Hi Bynatek, I'd like to request a quote for a professional service.";
 
 const process = [
   {
     number: "01",
-    title: "Submit a Request",
+    title: "Share your requirements",
     description:
       "Tell us about your requirements and the service you need.",
     icon: ClipboardList,
@@ -119,8 +72,15 @@ export default function ServicesPage() {
     <main>
       <PageHeader
         title="Professional Services"
+        image={{ src: "/images/professional-consulting.webp", alt: "Two professionals reviewing business data together" }}
         description="Practical data, research and business solutions designed to help individuals, businesses and organisations achieve their objectives."
-      />
+      >
+        <WhatsAppLink
+          message={whatsappMessage}
+          label="Request a quote"
+          className="mt-7 inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 font-semibold text-primary hover:bg-slate-100"
+        />
+      </PageHeader>
 
       {/* Service categories */}
       <section className="bg-white py-20">
@@ -143,8 +103,8 @@ export default function ServicesPage() {
 
           <div className="grid gap-8 md:grid-cols-2">
 
-            {services.map((service) => {
-              const Icon = service.icon;
+            {professionalServicesCatalogue.map((service) => {
+              const Icon = icons[service.slug];
 
               return (
                 <article
@@ -178,13 +138,11 @@ export default function ServicesPage() {
                     ))}
                   </ul>
 
-                  <Link
-                    href={`/services/request?service=${service.slug}`}
-                    className="inline-flex items-center justify-between rounded-lg bg-primary px-6 py-4 text-sm font-semibold text-white transition-colors hover:bg-navy"
-                  >
-                    Request This Service
-                    <ArrowRight size={18} />
-                  </Link>
+                  <WhatsAppLink
+                    message={`Hi Bynatek, I'd like to ask about ${service.title}.`}
+                    label="Discuss this service"
+                    className="inline-flex items-center justify-between gap-2 rounded-lg bg-primary px-6 py-4 text-sm font-semibold text-white transition-colors hover:bg-navy"
+                  />
                 </article>
               );
             })}
@@ -307,15 +265,16 @@ export default function ServicesPage() {
           and quotation.
         </p>
 
+        <p className="mx-auto mt-3 max-w-2xl text-slate-200">
+          If you pay by bank transfer, let us know in the chat and we’ll confirm once we’ve checked our bank account.
+        </p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
 
-          <Link
-            href="/services/request"
+          <WhatsAppLink
+            message={whatsappMessage}
+            label="Request a quote"
             className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 font-semibold text-primary hover:bg-slate-100"
-          >
-            Request a Service
-            <ArrowRight size={18} />
-          </Link>
+          />
 
           <Link
             href="/contact"

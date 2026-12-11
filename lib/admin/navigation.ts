@@ -60,15 +60,15 @@ export const ADMIN_NAVIGATION: AdminNavigationGroup[] = [
         label: "Professional Services",
         href: "/admin/services",
         icon: "services",
-        permission: "services.manage",
-        enabled: false,
+        permission: "services.requests.view",
+        enabled: true,
       },
       {
         label: "IT Solutions",
         href: "/admin/it-solutions",
         icon: "it-solutions",
-        permission: "it_solutions.manage",
-        enabled: false,
+        permission: "services.requests.view",
+        enabled: true,
       },
       {
         label: "Find an Expert",
@@ -127,7 +127,9 @@ export function getAdminNavigation(
   return ADMIN_NAVIGATION.map((group) => ({
     ...group,
     items: group.items.filter((item) =>
-      hasPermission(roles, item.permission)
+      (["/admin/services", "/admin/it-solutions"].includes(item.href)
+        ? (["services.catalog.manage", "services.requests.view", "services.finance.view"] as const).some(permission => hasPermission(roles, permission))
+        : hasPermission(roles, item.permission))
     ),
   })).filter((group) => group.items.length > 0);
 }

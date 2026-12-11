@@ -1,4 +1,5 @@
 import "server-only";
+import { fromWatInput } from "@/lib/admin/date-time";
 import { callRpc, rpcArgs } from "@/lib/customers/rpc";
 import { requirePermission } from "@/lib/auth/server";
 import { inputRecord } from "@/lib/customers/validation";
@@ -190,6 +191,38 @@ export async function saveServiceQuotationDraft(input: unknown): Promise<string>
     initial: validateField(v.initial, "initial", "numeric"),
   };
   return callRpc<string>("services.quotations.manage", "save_service_quotation_draft", rpcArgs(args));
+}
+
+export async function prepareAndIssueServiceQuotation(input: unknown): Promise<string> {
+  const v = inputRecord(input);
+  const args = {
+    id: validateField(v.id, "id", "uuid"),
+    expected_updated_at: validateField(v.expected_updated_at, "expected_updated_at", "timestamptz"),
+    draft_id: validateField(v.draft_id, "id_filter", "uuid"),
+    draft_updated_at: v.draft_id ? validateField(v.draft_updated_at, "draft_updated_at", "timestamptz") : null,
+    scope: validateField(v.scope, "scope", "text"),
+    timeframe: validateField(v.timeframe, "timeframe", "text"),
+    terms: validateField(v.terms, "terms", "text"),
+    payment_terms: validateField(v.payment_terms, "payment_terms", "text"),
+    valid_until: validateField(fromWatInput(typeof v.valid_until_local === "string" ? v.valid_until_local : "", ""), "valid_until", "timestamptz"),
+    items: validateField(v.items, "items", "jsonb"),
+    discount: validateField(v.discount, "discount", "numeric"),
+    tax: validateField(v.tax, "tax", "numeric"),
+    initial: validateField(v.initial, "initial", "numeric"),
+  };
+  return callRpc<string>("services.quotations.manage", "prepare_and_issue_service_quotation", rpcArgs(args));
+}
+
+export async function confirmAndAllocateServicePayment(input: unknown): Promise<string> {
+  const v = inputRecord(input);
+  return callRpc<string>("services.payments.verify", "confirm_and_allocate_service_payment", rpcArgs({
+    id: validateField(v.id, "id", "uuid"),
+    expected_updated_at: validateField(v.expected_updated_at, "expected_updated_at", "timestamptz"),
+    quotation_id: validateField(v.quotation_id, "quotation_id", "uuid"),
+    submission_id: validateField(v.submission_id, "submission_id", "uuid"),
+    amount: validateField(v.amount, "amount", "numeric"),
+    notes: validateField(v.notes, "notes", "text"),
+  }), true);
 }
 
 export async function issueServiceQuotation(input: unknown): Promise<string> {

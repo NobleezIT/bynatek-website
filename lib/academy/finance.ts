@@ -80,6 +80,18 @@ export async function verifyAcademyPayment(input: unknown): Promise<string> {
   }));
 }
 
+export async function confirmAndAllocateAcademyPayment(input: unknown): Promise<string> {
+  const v = V.inputRecord(input);
+  return callRpc<string>("academy.payments.verify", "confirm_and_allocate_academy_payment", rpcArgs({
+    submission_id: V.uuid(v.submission_id, "submission_id"),
+    payment_id: V.uuid(v.id, "id"),
+    expected_updated_at: V.timestamp(v.expected_updated_at, "expected_updated_at"),
+    registration_id: V.uuid(v.registration_id, "registration_id"),
+    amount: positive(v.amount, "amount"),
+    verification_notes: V.text(v.notes, "notes", 2000, true),
+  }), true);
+}
+
 export async function allocateAcademyPayment(input: unknown): Promise<string> {
   const v = V.inputRecord(input);
   return callRpc<string>("academy.payments.verify", "allocate_academy_payment", rpcArgs({

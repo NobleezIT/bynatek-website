@@ -13,7 +13,7 @@
   --color-muted: #64748b;
   --color-border: #e2e8f0;
 
-  --font-sans: Arial, Helvetica, sans-serif;
+  --font-sans: system-ui, "Segoe UI", Arial, sans-serif;
 }
 
 :root {
@@ -27,7 +27,7 @@ html {
 body {
   background-color: #f8fafc;
   color: #334155;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
   margin: 0;
 }
 
@@ -63,4 +63,152 @@ button {
 
 .admin-scrollbar::-webkit-scrollbar-thumb:hover {
   background: #8da4c0;
+}
+/* Shared presentation primitives for the Academy-first redesign. */
+@layer components {
+  .content-shell {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-7 lg:px-10;
+  }
+
+  .display-heading {
+    @apply font-sans text-[clamp(2.5rem,6vw,5rem)] font-bold leading-[1.02] tracking-[-0.045em] text-primary;
+  }
+
+  .section-heading {
+    @apply text-3xl font-bold tracking-tight text-primary sm:text-4xl;
+  }
+
+  .brand-card {
+    @apply rounded-2xl border border-border bg-white p-5 shadow-sm sm:p-6;
+  }
+
+  .brand-action {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary;
+  }
+
+  .brand-action-primary {
+    @apply border-primary bg-primary text-white hover:bg-navy;
+  }
+
+  .brand-action-secondary {
+    @apply border-primary/30 bg-white text-primary hover:bg-sky-50;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Public interaction feedback. Keep all content available before effects run. */
+@media (prefers-reduced-motion: no-preference) {
+  .brand-action, .press-feedback {
+    transition: background-color 160ms ease, border-color 160ms ease,
+      box-shadow 160ms ease, transform 160ms ease;
+  }
+
+  .brand-action:active:not(:disabled), .press-feedback:active {
+    transform: translateY(1px) scale(.98);
+  }
+
+  .brand-action > svg {
+    transition: transform 180ms ease;
+  }
+
+  .brand-action:focus-visible > svg {
+    transform: translate(2px, -2px);
+  }
+
+  .mobile-menu-enter {
+    transform-origin: top;
+    animation: menu-enter 180ms cubic-bezier(.2,.75,.25,1) both;
+  }
+
+  .hero-image-enter {
+    animation: hero-image-enter 420ms cubic-bezier(.2,.75,.25,1) both;
+  }
+
+  .public-nav-link::after {
+    transition: transform 180ms ease;
+  }
+
+  .interactive-card {
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  }
+
+  .interactive-card:focus-within {
+    transform: translateY(-2px);
+  }
+
+  @media (hover: hover) {
+    .brand-action:hover > svg {
+      transform: translate(2px, -2px);
+    }
+
+    .interactive-card:hover {
+      transform: translateY(-3px);
+    }
+  }
+}
+
+.public-nav-link {
+  position: relative;
+}
+
+.public-nav-link::after {
+  position: absolute;
+  inset: auto 0 -.35rem;
+  height: 2px;
+  background: var(--color-secondary);
+  border-radius: 2px;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.public-nav-link:is(:hover, :focus-visible, [aria-current="page"])::after {
+  transform: scaleX(1);
+}
+
+.interactive-card:is(:focus-within, :hover) {
+  border-color: #9bcbe5;
+  box-shadow: 0 12px 30px #1f386418;
+}
+
+@keyframes menu-enter {
+  from { opacity: 0; transform: translateY(-.35rem) scaleY(.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes hero-image-enter {
+  from { opacity: .88; transform: translateY(.35rem); }
+  to { opacity: 1; transform: none; }
+}
+
+.public-page-content .press-feedback:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .public-page-content button:not(.brand-action) {
+    transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+  }
+
+  .public-page-content button:not(:disabled):active {
+    transform: translateY(1px) scale(.98);
+  }
+
+  .public-page-content .press-feedback > svg {
+    transition: transform 180ms ease;
+  }
+
+  .public-page-content .press-feedback:focus-visible > svg {
+    transform: translateX(3px);
+  }
+
+  @media (hover: hover) {
+    .public-page-content .press-feedback:hover > svg {
+      transform: translateX(3px);
+    }
+  }
 }

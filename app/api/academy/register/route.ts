@@ -1,5 +1,6 @@
 import { createHmac } from "node:crypto";
 import { isIP } from "node:net";
+import { isPublicAcademyCohortApproved } from "@/lib/academy/public-cohorts";
 import { validatePublicRegistration } from "@/lib/academy/public-registration-validation";
 import { InputValidationError } from "@/lib/customers/validation";
 import { getEnquiryGateway } from "@/lib/supabase/enquiry-gateway";
@@ -29,6 +30,7 @@ export async function POST(req: Request) {
   let raw; try {raw=JSON.parse(Buffer.concat(chunks).toString("utf8"));} catch {return reply("Invalid request.",400);}
   const data=validatePublicRegistration(raw);
   if(raw.website !== "") return reply("Unable to submit registration.",400);
+  if (!isPublicAcademyCohortApproved(data.cohort_id)) return reply("This cohort is no longer available for registration.", 409);
   if(typeof raw.token !== "string" || !raw.token || raw.token.length>2048) return reply("Complete the security check.",400);
   const verification=await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",body:new URLSearchParams({secret,response:raw.token}),signal:AbortSignal.timeout(10000),cache:"no-store"});
   if(!verification.ok) return reply("Security check unavailable. Try again.",503);

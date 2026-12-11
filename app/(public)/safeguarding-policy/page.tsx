@@ -13,7 +13,7 @@ const sections = [
     id: "commitment",
     title: "Our Safeguarding Commitment",
     paragraphs: [
-      "Bynatek Digital Limited is committed to establishing appropriate safeguarding procedures for its training, tutoring and instructor matching services.",
+      "Bynatek Digital Limited is committed to establishing appropriate safeguarding procedures for its training activities and enquiries about tutoring and instructors.",
       "The safety, dignity and wellbeing of learners must be prioritised throughout professional engagements.",
     ],
   },

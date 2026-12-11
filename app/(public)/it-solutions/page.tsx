@@ -1,7 +1,9 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
+import { WhatsAppLink } from "@/components/services/WhatsAppLink";
 import PageHeader from "@/components/ui/PageHeader";
+import { itSolutionsCatalogue } from "@/lib/services/mvp-catalogue";
 
 import {
   Laptop,
@@ -9,7 +11,6 @@ import {
   Globe,
   MessagesSquare,
   CheckCircle2,
-  ArrowRight,
   Monitor,
   MapPin,
   ClipboardList,
@@ -24,69 +25,19 @@ export const metadata: Metadata = {
     "Access computer support, networking, website development and IT consultancy services from Bynatek Digital Limited.",
 };
 
-const solutions = [
-  {
-    title: "Computer & Software Support",
-    slug: "computer-support",
-    icon: Laptop,
-    description:
-      "Keep your computers and software running efficiently with practical technical support.",
-    features: [
-      "Computer troubleshooting and diagnostics",
-      "Operating system installation and configuration",
-      "Software installation and updates",
-      "System performance optimisation",
-      "Data backup and recovery assistance",
-    ],
-  },
-  {
-    title: "Networking & Connectivity",
-    slug: "networking",
-    icon: Network,
-    description:
-      "Establish reliable connectivity for your home, office or business environment.",
-    features: [
-      "Local area network configuration",
-      "Wi-Fi installation and configuration",
-      "Internet connectivity troubleshooting",
-      "Small business network solutions",
-      "Network security configuration",
-    ],
-  },
-  {
-    title: "Website & Digital Solutions",
-    slug: "web-solutions",
-    icon: Globe,
-    description:
-      "Establish and improve your digital presence with solutions tailored to your business needs.",
-    features: [
-      "Business website development",
-      "Website maintenance and updates",
-      "Custom web applications",
-      "Digital business management tools",
-      "Domain and hosting assistance",
-    ],
-  },
-  {
-    title: "IT Consultancy",
-    slug: "it-consultancy",
-    icon: MessagesSquare,
-    description:
-      "Make informed technology decisions with professional guidance and practical recommendations.",
-    features: [
-      "Technology needs assessment",
-      "IT infrastructure planning",
-      "Hardware and software recommendations",
-      "Digital systems integration",
-      "Technology implementation guidance",
-    ],
-  },
-];
+const icons = {
+  "computer-support": Laptop,
+  "networking": Network,
+  "web-solutions": Globe,
+  "it-consultancy": MessagesSquare,
+} as const;
+
+const whatsappMessage = "Hi Bynatek, I'd like to discuss an IT project or support request.";
 
 const process = [
   {
     number: "01",
-    title: "Request Support",
+    title: "Describe your IT needs",
     description:
       "Describe your technology challenge or project requirements.",
     icon: ClipboardList,
@@ -119,8 +70,15 @@ export default function ITSolutionsPage() {
     <main>
       <PageHeader
         title="IT Solutions"
+        image={{ src: "/images/it-collaboration.webp", alt: "IT professionals collaborating on a computer setup" }}
         description="Reliable technical support, digital solutions and technology consultancy for individuals, businesses and organisations."
-      />
+      >
+        <WhatsAppLink
+          message={whatsappMessage}
+          label="Discuss your IT needs"
+          className="mt-7 inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 font-semibold text-primary hover:bg-slate-100"
+        />
+      </PageHeader>
 
       {/* IT service categories */}
       <section className="bg-white py-20">
@@ -144,8 +102,8 @@ export default function ITSolutionsPage() {
 
           <div className="grid gap-8 md:grid-cols-2">
 
-            {solutions.map((solution) => {
-              const Icon = solution.icon;
+            {itSolutionsCatalogue.map((solution) => {
+              const Icon = icons[solution.slug];
 
               return (
                 <article
@@ -182,13 +140,11 @@ export default function ITSolutionsPage() {
                     ))}
                   </ul>
 
-                  <Link
-                    href={`/it-solutions/request?service=${solution.slug}`}
-                    className="inline-flex items-center justify-between rounded-lg bg-primary px-6 py-4 text-sm font-semibold text-white transition-colors hover:bg-navy"
-                  >
-                    Request This Solution
-                    <ArrowRight size={18} />
-                  </Link>
+                  <WhatsAppLink
+                    message={`Hi Bynatek, I'd like to ask about ${solution.title}.`}
+                    label="Discuss this solution"
+                    className="inline-flex items-center justify-between gap-2 rounded-lg bg-primary px-6 py-4 text-sm font-semibold text-white transition-colors hover:bg-navy"
+                  />
                 </article>
               );
             })}
@@ -331,15 +287,16 @@ export default function ITSolutionsPage() {
           tell us about your requirements.
         </p>
 
+        <p className="mx-auto mt-3 max-w-2xl text-slate-200">
+          If you pay by bank transfer, let us know in the chat and we’ll confirm once we’ve checked our bank account.
+        </p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
 
-          <Link
-            href="/it-solutions/request"
+          <WhatsAppLink
+            message={whatsappMessage}
+            label="Discuss your IT needs"
             className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 font-semibold text-primary hover:bg-slate-100"
-          >
-            Request IT Support
-            <ArrowRight size={18} />
-          </Link>
+          />
 
           <Link
             href="/contact"

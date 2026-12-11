@@ -5,16 +5,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Menu, X, Mail, Phone } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 const navigation = [
   { name: "Home", href: "/" },
-  { name: "About Us", href: "/about" },
   { name: "Academy", href: "/academy" },
+  { name: "About Us", href: "/about" },
   { name: "Professional Services", href: "/services" },
   { name: "IT Solutions", href: "/it-solutions" },
   { name: "Find an Expert", href: "/find-an-expert" },
-  { name: "Resources", href: "/resources" },
 ];
 
 export default function Navbar() {
@@ -28,33 +27,10 @@ export default function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 bg-white shadow-sm">
-
-      {/* Top contact bar */}
-      <div className="bg-primary text-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-4 py-2 text-xs sm:justify-between">
-
-          <a
-            href="mailto:bynatekdig@gmail.com"
-            className="flex items-center gap-2 hover:underline"
-          >
-            <Mail size={14} />
-            bynatekdig@gmail.com
-          </a>
-
-          <a
-            href="tel:+2348153486270"
-            className="flex items-center gap-2 hover:underline"
-          >
-            <Phone size={14} />
-            08153486270
-          </a>
-
-        </div>
-      </div>
+    <header className="sticky top-0 z-50 border-b border-border bg-white shadow-sm">
 
       {/* Main navigation */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6">
+      <div className="content-shell flex items-center justify-between gap-4">
 
         {/* Official logo */}
         <Link href="/" aria-label="Bynatek homepage">
@@ -64,7 +40,7 @@ export default function Navbar() {
             width={100}
             height={100}
             priority
-            className="h-24 w-24 object-contain"
+            className="h-[4.5rem] w-[4.5rem] object-contain sm:h-20 sm:w-20"
           />
         </Link>
 
@@ -80,9 +56,9 @@ export default function Navbar() {
               aria-current={
                 isActive(item.href) ? "page" : undefined
               }
-              className={`text-sm font-medium transition-colors hover:text-secondary ${
+              className={`public-nav-link text-sm font-medium motion-safe:transition-colors hover:text-secondary ${
                 isActive(item.href)
-                  ? "text-primary underline underline-offset-8"
+                  ? "text-primary"
                   : "text-foreground"
               }`}
             >
@@ -92,7 +68,7 @@ export default function Navbar() {
 
           <Link
             href="/contact"
-            className="rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy"
+            className="brand-action brand-action-primary"
           >
             Contact Us
           </Link>
@@ -105,7 +81,7 @@ export default function Navbar() {
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
-          className="rounded-md p-2 text-primary xl:hidden"
+          className="press-feedback rounded-md p-2 text-primary xl:hidden"
         >
           {menuOpen ? <X size={28} /> : <Menu size={28} />}
         </button>
@@ -117,7 +93,7 @@ export default function Navbar() {
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="border-t border-border bg-white px-6 py-4 xl:hidden"
+          className="mobile-menu-enter border-t border-border bg-white px-6 py-4 xl:hidden"
         >
           <div className="flex flex-col gap-2">
 

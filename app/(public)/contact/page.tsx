@@ -19,7 +19,7 @@ import {
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Contact Bynatek Digital Limited for technology training, professional services, IT solutions and expert matching enquiries.",
+    "Contact Bynatek Digital Limited for technology training, professional services, IT solutions and instructor and tutor enquiries.",
 };
 
 const contactMethods = [

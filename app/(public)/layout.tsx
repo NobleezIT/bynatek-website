@@ -1,6 +1,7 @@
 
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import PublicPageMotion from "@/components/layout/PublicPageMotion";
 
 export default function PublicLayout({
   children,
@@ -11,9 +12,7 @@ export default function PublicLayout({
     <div className="flex min-h-screen flex-col">
       <Navbar />
 
-      <div className="flex-1">
-        {children}
-      </div>
+      <PublicPageMotion>{children}</PublicPageMotion>
 
       <Footer />
     </div>

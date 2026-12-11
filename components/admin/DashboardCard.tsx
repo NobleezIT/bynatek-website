@@ -15,7 +15,7 @@ export default function DashboardCard({
   icon: Icon,
 }: DashboardCardProps) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md">
+    <div className="brand-card">
 
       <div className="flex items-start justify-between gap-4">
 
@@ -30,7 +30,7 @@ export default function DashboardCard({
         </div>
 
         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-secondary/10 text-secondary">
-          <Icon className="h-6 w-6" />
+          <Icon aria-hidden="true" className="h-6 w-6" />
         </div>
 
       </div>
