@@ -37,17 +37,21 @@ type PlannedCourse = {
   fees?: ReadonlyArray<{ format: string; amount: string }>;
 };
 
+const computerEssentials: PlannedCourse = {
+  title: "Computer Essentials: Microsoft Office and Google Workspace",
+  icon: Laptop,
+  duration: "8 weeks",
+  fees: [
+    { format: "In-person group", amount: "₦40,000" },
+    { format: "In-person one-to-one", amount: "₦60,000" },
+  ],
+};
+
 const plannedCourses: PlannedCourse[] = [
   ...featuredAcademyCourses.map((course) => ({
     ...course,
     icon: course.applicationSlug === "data-analysis-excel-python" ? BarChart3 : Code2,
   })),
-  {
-    title: "Computer Essentials: Microsoft Office and Google Workspace",
-    icon: Laptop,
-    duration: "8 weeks",
-    fees: [{ format: "In-person only", amount: "₦60,000" }],
-  },
   { title: "Business Intelligence with Power BI", icon: BarChart3 },
   { title: "SQL for Data Analysis", icon: Database },
   { title: "Practical AI and Machine Learning", icon: BrainCircuit },
@@ -108,6 +112,12 @@ export default async function AcademyPage() {
       {[
         {
           id: "courses",
+          heading: "Featured course",
+          description: "Computer Essentials is offered in person. Applications will open in a later intake.",
+          courses: [computerEssentials],
+        },
+        {
+          id: "open-courses",
           heading: "Open for applications",
           description: "Apply online before intake dates are set. We’ll confirm the schedule and payment details on WhatsApp.",
           courses: plannedCourses.filter(course => course.applicationSlug),
