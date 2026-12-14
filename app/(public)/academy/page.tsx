@@ -37,20 +37,17 @@ type PlannedCourse = {
   fees?: ReadonlyArray<{ format: string; amount: string }>;
 };
 
-const computerEssentials: PlannedCourse = {
-  title: "Computer Essentials: Microsoft Office and Google Workspace",
-  icon: Laptop,
-  duration: "8 weeks",
-  fees: [
-    { format: "In-person group", amount: "₦40,000" },
-    { format: "In-person one-to-one", amount: "₦60,000" },
-  ],
-};
+const applicationIcons = {
+  "computer-essentials": Laptop,
+  "data-analysis-excel-python": BarChart3,
+  "data-science-python": Code2,
+  "programming-fundamentals-python": Code2,
+} satisfies Record<keyof typeof preIntakeCourses, typeof BarChart3>;
 
 const plannedCourses: PlannedCourse[] = [
   ...featuredAcademyCourses.map((course) => ({
     ...course,
-    icon: course.applicationSlug === "data-analysis-excel-python" ? BarChart3 : Code2,
+    icon: applicationIcons[course.applicationSlug],
   })),
   { title: "Business Intelligence with Power BI", icon: BarChart3 },
   { title: "SQL for Data Analysis", icon: Database },
@@ -112,12 +109,6 @@ export default async function AcademyPage() {
       {[
         {
           id: "courses",
-          heading: "Featured course",
-          description: "Computer Essentials is offered in person. Applications will open in a later intake.",
-          courses: [computerEssentials],
-        },
-        {
-          id: "open-courses",
           heading: "Open for applications",
           description: "Apply online before intake dates are set. We’ll confirm the schedule and payment details on WhatsApp.",
           courses: plannedCourses.filter(course => course.applicationSlug),
@@ -133,7 +124,7 @@ export default async function AcademyPage() {
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <h2 className="text-3xl font-bold text-primary sm:text-4xl">{heading}</h2>
             <p className="mb-8 mt-4 text-muted">{description}</p>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
               {courses.map(({ title, icon: Icon, duration, fees, applicationSlug }) => (
                 <article key={title} className="brand-card interactive-card flex flex-col">
                   <div className="mb-5 w-fit rounded-xl bg-primary/10 p-4">

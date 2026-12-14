@@ -10,7 +10,7 @@ export default function FeaturedCourses() {
         <p className="mt-3 max-w-2xl text-foreground">
           Apply online now. We’ll confirm intake dates and payment details with you separately.
         </p>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {featuredAcademyCourses.map((course) => (
             <article key={course.applicationSlug} className="brand-card interactive-card flex flex-col border-t-4 border-t-accent">
               <p className="mb-2 text-sm font-semibold text-primary">{course.duration}</p>

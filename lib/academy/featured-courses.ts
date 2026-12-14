@@ -2,6 +2,23 @@ import { preIntakeCourses } from "./pre-intake";
 
 export const featuredAcademyCourses = [
   {
+    title: preIntakeCourses["computer-essentials"].title,
+    applicationSlug: "computer-essentials",
+    duration: "8 weeks",
+    description: "Build confidence using a computer and learn practical skills for work, school and everyday tasks.",
+    audience: "Beginners who want hands-on practice with computers, Microsoft Office and Google Workspace.",
+    outcomes: [
+      "Organise files and folders and manage everyday computer tasks.",
+      "Create and format documents in Microsoft Word and Google Docs.",
+      "Build simple spreadsheets in Microsoft Excel and Google Sheets.",
+      "Create presentations and share files using Microsoft Office and Google Workspace.",
+    ],
+    fees: [
+      { format: "In-person group", amount: "₦40,000" },
+      { format: "In-person one-to-one", amount: "₦60,000" },
+    ],
+  },
+  {
     title: preIntakeCourses["data-analysis-excel-python"].title,
     applicationSlug: "data-analysis-excel-python",
     duration: "10 weeks",
