@@ -12,11 +12,14 @@ export function isResourceCategory(value: string): value is ResourceCategory {
   return Object.hasOwn(resourceCategories, value);
 }
 
+import type { BodyImage } from "./body-images";
+
 export type ResourcePost = {
   slug: string;
   title: string;
   summary: string;
   body: string;
+  body_images?: Record<string, BodyImage>;
   category: ResourceCategory;
   scope: "nigeria" | "international";
   source_url: string | null;

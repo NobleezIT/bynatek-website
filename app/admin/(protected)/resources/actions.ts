@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requirePermission } from "@/lib/auth/server";
 import { createClient } from "@/lib/supabase/server";
+import { maxBodyImages, maxImageBytes, splitResourceBody, type BodyImage } from "@/lib/resources/body-images";
 import { isResourceCategory, safeSource } from "@/lib/resources/catalogue";
 
 export async function saveResource(existingSlug: string | null, publishedAt: string | null, _message: string, form: FormData): Promise<string> {
@@ -31,7 +32,27 @@ export async function saveResource(existingSlug: string | null, publishedAt: str
   }
   if (deadline && !/^\d{4}-\d{2}-\d{2}$/.test(deadline)) return "Enter a valid deadline.";
   if (intent !== "publish" && intent !== "draft") return "Choose how to save the resource.";
+  const imageIds = [...new Set(splitResourceBody(body).flatMap(({ imageId }) => imageId ? [imageId] : []))];
+  if (imageIds.length > maxBodyImages) return "Use up to eight images in the body.";
+  let images: Record<string, BodyImage> = {};
+  try {
+    const submitted = JSON.parse(value("bodyImages") || "{}") as Record<string, BodyImage>;
+    images = Object.fromEntries(imageIds.map((id) => {
+      const image = submitted[id];
+      if (typeof image?.data !== "string" || image.data.length > maxImageBytes * 4 / 3 ||
+          !/^\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(image.data) ||
+          typeof image.alt !== "string" || !image.alt.trim() || image.alt.length > 240) {
+        throw new Error("Invalid image");
+      }
+      const bytes = Buffer.from(image.data, "base64");
+      if (bytes.at(-2) !== 255 || bytes.at(-1) !== 217) throw new Error("Invalid JPEG");
+      return [id, { data: image.data, alt: image.alt.trim() }];
+    }));
+  } catch {
+    return "An image is missing or invalid. Remove its marker and insert the image again.";
+  }
   const row = {
+    body_images: images,
     title, summary, body, category, scope,
     source_url: sourceUrl,
     deadline: deadline || null,

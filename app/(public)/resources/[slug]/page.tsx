@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ResourceBody from "@/components/resources/ResourceBody";
 import { getResourceCover } from "@/lib/resources/covers";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -34,7 +35,7 @@ export default async function ResourceDetail({ params }: Props) {
       {post.published_at && <p className="mt-4 text-sm text-muted">Published {resourceDate(post.published_at)}</p>}
       {post.deadline && <p className="mt-2 font-semibold">Deadline {resourceDate(post.deadline)}</p>}
       {cover && <Image src={cover.image} alt={cover.alt} className="mt-8 h-auto w-full rounded-xl" sizes="(max-width: 768px) 100vw, 720px" />}
-      <div className="mt-8 whitespace-pre-wrap break-words leading-relaxed">{post.body}</div>
+      <div className="mt-8"><ResourceBody body={post.body} slug={post.slug} images={Object.fromEntries(Object.entries(post.body_images ?? {}).map(([id, image]) => [id, image.alt]))} /></div>
       {source && <a className="mt-8 inline-block font-semibold text-primary underline" href={source} rel="nofollow">Visit official source</a>}
     </article>
   </main>;
