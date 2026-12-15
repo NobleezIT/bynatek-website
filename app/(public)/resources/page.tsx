@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { getResourceCover } from "@/lib/resources/covers";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
@@ -33,12 +35,13 @@ export default async function ResourcesPage({ searchParams }: { searchParams: Pr
         {error ? <p role="status">Resources are temporarily unavailable. Please try again later.</p>
           : !data?.length ? <p>No resources have been published here yet.</p>
           : <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {data.map((post) => <article key={post.slug} className="rounded-xl border border-border bg-white p-6 shadow-sm">
+              {data.map((post) => { const cover = getResourceCover(post.slug); return <article key={post.slug} className="rounded-xl border border-border bg-white p-6 shadow-sm">
+                {cover && <Image src={cover.image} alt={cover.alt} className="mb-4 aspect-video w-full rounded-lg object-cover" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />}
                 <p className="text-sm font-semibold text-primary">{resourceCategories[post.category]} · {post.scope === "nigeria" ? "Nigeria" : "International"}</p>
                 <h2 className="my-3 text-xl font-bold text-primary"><Link href={"/resources/" + post.slug} className="hover:underline">{post.title}</Link></h2>
                 <p className="text-muted">{post.summary}</p>
                 {post.deadline && <p className="mt-4 text-sm font-semibold">Deadline {resourceDate(post.deadline)}</p>}
-              </article>)}
+              </article>; })}
             </div>}
       </section>
     </main>

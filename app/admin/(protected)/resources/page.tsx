@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { getResourceCover } from "@/lib/resources/covers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requirePermission } from "@/lib/auth/server";
@@ -20,6 +22,7 @@ export default async function AdminResources({ searchParams }: { searchParams: P
     if (!result.data) notFound();
     post = result.data;
   }
+  const cover = post && getResourceCover(post.slug);
   return <section className="mx-auto max-w-5xl space-y-6">
     <h1 className="text-3xl font-bold text-primary">Resources</h1>
     <div className="grid gap-6 lg:grid-cols-[1fr_2fr]">
@@ -35,6 +38,7 @@ export default async function AdminResources({ searchParams }: { searchParams: P
       <div>
         <h2 className="mb-3 text-xl font-bold">{post ? "Edit resource" : "New resource"}</h2>
         {post?.published_at && <Link className="mb-3 inline-block text-primary underline" href={"/resources/" + post.slug}>View published resource</Link>}
+        {cover && <Image src={cover.image} alt={cover.alt} className="mb-4 h-auto w-full rounded-xl" sizes="(max-width: 1024px) 100vw, 640px" />}
         <ResourceEditor key={post?.slug ?? "new"} post={post} />
       </div>
     </div>
