@@ -89,7 +89,7 @@ export const ADMIN_NAVIGATION: AdminNavigationGroup[] = [
         href: "/admin/resources",
         icon: "resources",
         permission: "content.manage",
-        enabled: false,
+        enabled: true,
       },
     ],
   },

@@ -20,6 +20,7 @@ const serviceLinks = [
   { name: "Professional Services", href: "/services" },
   { name: "IT Solutions", href: "/it-solutions" },
   { name: "Find an Expert", href: "/find-an-expert" },
+  { name: "Resources", href: "/resources" },
 ];
 
 const legalLinks = [
