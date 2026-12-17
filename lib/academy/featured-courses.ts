@@ -21,7 +21,7 @@ export const featuredAcademyCourses = [
   {
     title: preIntakeCourses["data-analysis-excel-power-bi-sql"].title,
     applicationSlug: "data-analysis-excel-power-bi-sql",
-    duration: "10 weeks",
+    duration: "12 weeks",
     description: "Turn raw data into meaningful insights using Excel, Power BI and SQL.",
     audience: "Beginners, students, business owners and working professionals interested in data analysis, business intelligence and reporting.",
     outcomes: [
