@@ -3,6 +3,10 @@ export const preIntakeCourses = {
     title: "Computer Essentials: Microsoft Office and Google Workspace",
     formats: ["In-person group", "In-person one-to-one"],
   },
+  "data-analysis-excel-power-bi-sql": {
+    title: "Data Analysis with Excel, Power BI and SQL",
+    formats: ["In-person group", "Online group", "In-person one-to-one"],
+  },
   "data-analysis-excel-python": {
     title: "Data Analysis with Excel and Python",
     formats: ["In-person group", "Online group", "In-person one-to-one"],

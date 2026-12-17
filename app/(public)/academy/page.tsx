@@ -39,6 +39,7 @@ type PlannedCourse = {
 
 const applicationIcons = {
   "computer-essentials": Laptop,
+  "data-analysis-excel-power-bi-sql": BarChart3,
   "data-analysis-excel-python": BarChart3,
   "data-science-python": Code2,
   "programming-fundamentals-python": Code2,

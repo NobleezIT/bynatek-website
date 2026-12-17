@@ -19,6 +19,25 @@ export const featuredAcademyCourses = [
     ],
   },
   {
+    title: preIntakeCourses["data-analysis-excel-power-bi-sql"].title,
+    applicationSlug: "data-analysis-excel-power-bi-sql",
+    duration: "10 weeks",
+    description: "Turn raw data into meaningful insights using Excel, Power BI and SQL.",
+    audience: "Beginners, students, business owners and working professionals interested in data analysis, business intelligence and reporting.",
+    outcomes: [
+      "Clean, organise and summarise data using Excel formulas, pivot tables and charts.",
+      "Retrieve, filter, aggregate and combine data using SQL queries.",
+      "Import and transform data in Power Query and build interactive Power BI dashboards.",
+      "Use basic data modelling and DAX measures to calculate and present business metrics.",
+      "Complete a practical analysis project using Excel, Power BI and SQL.",
+    ],
+    fees: [
+      { format: "In-person group", amount: "₦50,000" },
+      { format: "Online group", amount: "₦30,000" },
+      { format: "In-person one-to-one", amount: "₦120,000" },
+    ],
+  },
+  {
     title: preIntakeCourses["data-analysis-excel-python"].title,
     applicationSlug: "data-analysis-excel-python",
     duration: "10 weeks",
