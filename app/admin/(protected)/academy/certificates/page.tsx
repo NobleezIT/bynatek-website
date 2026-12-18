@@ -3,6 +3,7 @@ import { requirePermission } from "@/lib/auth/server";
 import { createClient } from "@/lib/supabase/server";
 import { CERTIFICATE_ISSUER, type CertificateRecord } from "@/lib/academy/certificates";
 import { addCertificate, changeCertificate, importRegister } from "./actions";
+import BulkIssuance from "./BulkIssuance";
 
 const input = "mt-1 w-full rounded-lg border border-border bg-white px-3 py-2";
 const button = "rounded-lg bg-primary px-4 py-2 font-semibold text-white";
@@ -46,6 +47,7 @@ export default async function Certificates({ searchParams }: { searchParams: Pro
         <label className="flex-1">Search by ID, name or programme<input name="q" defaultValue={search} maxLength={150} className={input} /></label>
         <button className={button}>Search</button>
       </form>
+      <BulkIssuance key={JSON.stringify(records.slice(0, 50).filter(record => record.status === "pending"))} records={records.slice(0, 50).filter(record => record.status === "pending")} />
       {!records.length && <p className={panel}>No certificates found.</p>}
       {records.slice(0, 50).map(record => <article key={record.certificate_id} className={panel}>
         <div className="flex flex-wrap items-center justify-between gap-2">

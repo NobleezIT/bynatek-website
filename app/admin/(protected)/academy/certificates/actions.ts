@@ -58,3 +58,27 @@ export async function changeCertificate(form: FormData) {
   revalidatePath(path);
   redirect(path + "?message=" + encodeURIComponent(error ? "The operation failed. Check the details and current certificate status." : "Certificate updated."));
 }
+
+export async function issueCertificates(form: FormData) {
+  await requirePermission("academy.certificates.manage");
+  const date = field(form, "issue_date");
+  const selected = form.getAll("selected_certificate");
+  let message: string;
+  if (!validCertificateDate(date) || field(form, "confirmed") !== "on" || selected.length < 1 || selected.length > 50) {
+    message = "Select the certificates, enter the issue date and confirm the awards.";
+  } else {
+    try {
+      const rows = selected.map(value => {
+        if (typeof value !== "string" || value.length > 1500) throw new Error("Invalid selection.");
+        return validateCertificate(JSON.parse(value));
+      });
+      const client = await createClient();
+      const { data, error } = await client.rpc("issue_academy_certificates", { p_rows: rows, p_issue_date: date });
+      message = error ? "Bulk issuance failed. Refresh and review the selected pending certificates. No changes were made by this request." : `Issued ${data} certificate(s).`;
+    } catch {
+      message = "Invalid certificate selection. Refresh and try again.";
+    }
+  }
+  revalidatePath(path);
+  redirect(path + "?message=" + encodeURIComponent(message));
+}
