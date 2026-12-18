@@ -99,6 +99,7 @@ export default async function AcademyPage() {
             Browse courses
             <ArrowRight size={18} aria-hidden="true" />
           </Link>
+          <Link href="/academy/verify-certificate" className="inline-flex items-center gap-2 rounded-lg border border-white/50 px-6 py-3 font-semibold hover:bg-white/10">Verify a certificate</Link>
           <WhatsAppLink
             message={whatsappMessage}
             label="Questions? Message us"

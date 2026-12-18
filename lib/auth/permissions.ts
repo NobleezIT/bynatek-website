@@ -48,6 +48,7 @@ export const ROLE_PERMISSIONS: Record<
     "dashboard.access",
     "staff.manage",
     "academy.manage",
+    "academy.certificates.manage",
     "services.manage",
     "it_solutions.manage",
     "experts.manage",
@@ -83,6 +84,7 @@ export const ROLE_PERMISSIONS: Record<
 
     "dashboard.access",
     "academy.manage",
+    "academy.certificates.manage",
     "customers.view",
     "customers.create",
     "enquiries.view",

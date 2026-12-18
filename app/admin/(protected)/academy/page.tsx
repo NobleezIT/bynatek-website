@@ -13,6 +13,7 @@ const sections: { slug: string; title: string; permission: StaffPermission; icon
   { slug: "registrations", title: "Registrations", permission: "academy.registrations.view", icon: ClipboardList, description: "Application review" },
   { slug: "enrollments", title: "Enrolments", permission: "academy.enrollments.view", icon: GraduationCap, description: "Learner lifecycle" },
   { slug: "payments", title: "Payments", permission: "academy.payments.view", icon: Wallet, description: "Manual payment records" },
+  { slug: "certificates", title: "Certificates", permission: "academy.certificates.manage", icon: GraduationCap, description: "Register, issue and verify Academy certificates" },
   { slug: "allocations", title: "Allocations", permission: "academy.payments.view", icon: Receipt, description: "Payment allocation records" },
 ];
 

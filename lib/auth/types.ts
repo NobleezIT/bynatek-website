@@ -13,6 +13,7 @@ export type StaffPermission =
   | "dashboard.access"
   | "staff.manage"
   | "academy.manage"
+  | "academy.certificates.manage"
   | "academy.courses.view"
   | "academy.cohorts.view"
   | "academy.enrollments.view"

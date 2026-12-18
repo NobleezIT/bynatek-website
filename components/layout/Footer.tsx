@@ -13,6 +13,7 @@ const quickLinks = [
   { name: "Home", href: "/" },
   { name: "About Us", href: "/about" },
   { name: "Contact Us", href: "/contact" },
+  { name: "Verify a Certificate", href: "/academy/verify-certificate" },
 ];
 
 const serviceLinks = [
