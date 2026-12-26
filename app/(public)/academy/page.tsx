@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -19,12 +18,15 @@ import {
   Monitor,
   Users,
   ArrowRight,
+  ShieldCheck,
+  Globe,
+  Palette,
 } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Bynatek Academy",
   description:
-    "Develop practical technology skills through Bynatek Academy's training programmes in data analytics, programming, artificial intelligence and digital skills.",
+    "Develop practical technology skills through Bynatek Academy's training programmes in data analytics, programming, cybersecurity, web development, product design, artificial intelligence and digital skills.",
 };
 
 const whatsappMessage = "Hi Bynatek, I’d like to ask about Academy courses or enrolment.";
@@ -43,6 +45,9 @@ const applicationIcons = {
   "data-analysis-excel-python": BarChart3,
   "data-science-python": Code2,
   "programming-fundamentals-python": Code2,
+  "cybersecurity-ethical-hacking": ShieldCheck,
+  "front-end-web-development": Globe,
+  "ui-ux-product-design": Palette,
 } satisfies Record<keyof typeof preIntakeCourses, typeof BarChart3>;
 
 const plannedCourses: PlannedCourse[] = [

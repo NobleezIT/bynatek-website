@@ -19,6 +19,18 @@ export const preIntakeCourses = {
     title: "Programming Fundamentals with Python",
     formats: ["In-person", "Online"],
   },
+  "cybersecurity-ethical-hacking": {
+    title: "Cybersecurity Fundamentals & Ethical Hacking",
+    formats: ["In-person / Hybrid", "Online"],
+  },
+  "front-end-web-development": {
+    title: "Front-End Web Development",
+    formats: ["In-person", "Online"],
+  },
+  "ui-ux-product-design": {
+    title: "UI/UX & Product Design",
+    formats: ["In-person", "Online"],
+  },
 } as const;
 
 export function getPreIntakeCourse(slug: unknown) {

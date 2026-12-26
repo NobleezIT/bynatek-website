@@ -90,4 +90,56 @@ export const featuredAcademyCourses = [
       { format: "Online", amount: "₦20,000" },
     ],
   },
+  {
+    title: preIntakeCourses["cybersecurity-ethical-hacking"].title,
+    applicationSlug: "cybersecurity-ethical-hacking",
+    duration: "12 weeks (optional 16 weeks)",
+    description: "Learn how to protect systems, prevent cyber threats and build practical defensive and ethical hacking skills.",
+    audience: "Complete beginners and aspiring security practitioners who want hands-on practical labs with industry security tools.",
+    outcomes: [
+      "Understand computer, networking and operating system foundations for security.",
+      "Identify cyber threats, attacks, encryption concepts and safe computing practices.",
+      "Use Linux and industry tools including Wireshark, Kali Linux, Nmap, Burp Suite and TryHackMe.",
+      "Perform vulnerability assessments, web application security checks and introductory ethical hacking.",
+      "Understand incident response, digital forensics and cybersecurity career pathways, culminating in a final project.",
+    ],
+    fees: [
+      { format: "In-person / Hybrid", amount: "₦80,000" },
+      { format: "Online", amount: "₦50,000" },
+    ],
+  },
+  {
+    title: preIntakeCourses["front-end-web-development"].title,
+    applicationSlug: "front-end-web-development",
+    duration: "12 weeks",
+    description: "Build modern, responsive websites and interactive user interfaces from scratch.",
+    audience: "Complete beginners and aspiring web developers who want practical skills in front-end development.",
+    outcomes: [
+      "Structure and style responsive web pages using semantic HTML5, modern CSS and Tailwind CSS.",
+      "Add interactivity and work with APIs using JavaScript (ES6+).",
+      "Manage code versions and collaborate using Git and GitHub.",
+      "Build component-based user interfaces and deploy a live portfolio project.",
+    ],
+    fees: [
+      { format: "In-person", amount: "₦80,000" },
+      { format: "Online", amount: "₦50,000" },
+    ],
+  },
+  {
+    title: preIntakeCourses["ui-ux-product-design"].title,
+    applicationSlug: "ui-ux-product-design",
+    duration: "10 weeks",
+    description: "Design intuitive digital products, wireframes and interactive prototypes using Figma.",
+    audience: "Beginners, creatives and aspiring product designers who want to design user-friendly web and mobile interfaces.",
+    outcomes: [
+      "Apply core UI/UX principles, typography, colour systems and layout grids.",
+      "Conduct user research, map user flows and structure information architecture.",
+      "Design low-fidelity wireframes and high-fidelity responsive interfaces in Figma.",
+      "Build interactive prototypes, run usability checks and present a complete design case study.",
+    ],
+    fees: [
+      { format: "In-person", amount: "₦100,000" },
+      { format: "Online", amount: "₦40,000" },
+    ],
+  },
 ] as const;

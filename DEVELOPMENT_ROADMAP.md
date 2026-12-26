@@ -1,5 +1,15 @@
 # Bynatek --- Development Roadmap
 
+## Academy Certificate Management and Verification (18 December 2026)
+
+**Completed and live.** The additional Academy module is deployed at commit `748d43f`, with the certificate migration applied to staging and production. The staging synthetic lifecycle, public verification, access denial and auditing passed. The live administrator import saved 14 pending records and zero issued or synthetic records. The public verification page successfully rejected a matching pending record after Managed Turnstile verification. Positive issued verification was established on staging.
+
+**Operational next action.** The owner can issue confirmed awards individually or in bulk from Admin → Academy → Certificates using the actual issue date. The current public verification requires certificate ID and recipient name; ID-only lookup is a potential enhancement awaiting a decision. Assessment of the existing dependency audit warning remains open. Existing development numbering and historical milestones are preserved.
+
+
+### Bulk certificate issuance (18 December 2026)
+
+Implemented and pushed at commit `5ffd274`. The certificate register lists pending awards on the current page, supports selecting all or individual awards (up to 50) and requires a shared actual issue date and explicit confirmation. Changing the selection or date clears confirmation. Migration `20261218000200_bulk_certificate_issuance.sql` uses the existing Academy permission and individual issuance audit procedure inside one ordered-lock transaction; duplicate, stale, missing, revoked or issued selection aborts the batch. Staging TypeScript/lint, permission denial, stale-selection rollback, invalid date, duplicate and empty selection checks passed. The signed-in staging browser issued 14 synthetic awards in one submit; SQL verified the same issue date and 14 audit events, rejected repeat issuance and revoked all 14 synthetic awards. Applied and recorded the production migration; all 14 actual records remained pending. Render production deployment succeeded. The live administrator page displayed 14 pending certificates, select-all returned 14 of 14 selected, the issue button required confirmation, and clearing selection restored 0 of 14. Final production issuance and verification passed: the owner issued all 14 awards using bulk issuance; the live register displayed 14 issued, all with issue date 14 December 2026, and zero pending. A representative issued certificate was submitted on the live public page after the owner completed Managed Turnstile. The page displayed Certificate verified, the correct Data Science with Python & AI programme, 14 December 2026 issue date, and Bynatek Digital Limited as issuer. The live positive and pending-negative verification checks are complete.
 ## Academy-first UI/UX redesign (11 December 2026)
 
 **Approved direction.** Concept B places Bynatek Academy first on the homepage. Professional Services, IT Solutions and Find an Expert remain available through the navigation and homepage links. This design work sits alongside the existing Step 22 checkpoint and carries no new development step number.
